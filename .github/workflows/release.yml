@@ -31,8 +31,8 @@ jobs:
         if: ${{ steps.release.outputs.release_created }}
         env:
           GH_TOKEN: ${{ github.token }}
+        # The build script packs only what Chrome loads: the manifest, popup,
+        # service worker and icons.
         run: |
-          cd extension
-          zip -r ../makeideploy-extension.zip . -x 'README.md'
-          cd ..
+          python3 extension/build-extension.py
           gh release upload "${{ steps.release.outputs.tag_name }}" makeideploy-extension.zip --clobber
