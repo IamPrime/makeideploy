@@ -34,20 +34,41 @@ describe('countryForZone', () => {
     'America/Louisville', 'America/Atka', 'America/Shiprock', 'Navajo',
     'US/Eastern', 'US/Central', 'US/Mountain', 'US/Pacific', 'US/Alaska',
     'US/Hawaii', 'US/Arizona', 'US/Aleutian', 'US/East-Indiana', 'US/Indiana-Starke',
-    'US/Michigan', 'US/Samoa',
-    // territories
-    'America/Puerto_Rico', 'America/St_Thomas', 'America/Virgin', 'Pacific/Guam',
-    'Pacific/Saipan', 'Pacific/Pago_Pago', 'Pacific/Samoa', 'Pacific/Midway'
+    'US/Michigan',
+    // territories without a calendar of their own
+    'Pacific/Saipan', 'Pacific/Midway'
+  ]
+
+  // Territories with their own holidays, under their own codes.
+  const TERRITORY_ZONES: [string, string][] = [
+    ['America/Puerto_Rico', 'PR'],
+    ['America/St_Thomas', 'VI'],
+    ['America/Virgin', 'VI'],
+    ['Pacific/Guam', 'GU'],
+    ['Pacific/Pago_Pago', 'AS'],
+    ['Pacific/Samoa', 'AS'],
+    ['US/Samoa', 'AS']
   ]
 
   it.each(US_ZONES)('%s is US time', (zone) => {
     expect(countryForZone(zone)).toBe('US')
   })
 
-  it('every US zone sees Thanksgiving 2026', () => {
-    for (const zone of US_ZONES) {
-      expect(holidayFor(on(zone, '2026-11-26'), 'pcm')?.name).toBe('Thanksgiving Day')
+  it.each(TERRITORY_ZONES)('%s is %s', (zone, country) => {
+    expect(countryForZone(zone)).toBe(country)
+  })
+
+  it('every US zone and territory sees Thanksgiving 2026', () => {
+    for (const zone of [...US_ZONES, ...TERRITORY_ZONES.map(([z]) => z)]) {
+      expect(holidayFor(on(zone, '2026-11-26'), 'pcm')).toMatchObject({
+        name: 'Thanksgiving Day',
+        dayOff: true
+      })
     }
+  })
+
+  it("doesn't count Trinidad's clock as the Virgin Islands", () => {
+    expect(countryForZone('America/Port_of_Spain')).toBeNull()
   })
 
   it('keeps US neighbours out', () => {
@@ -115,6 +136,19 @@ describe('holidayFor', () => {
     expect(holiday).toMatchObject({ name: 'Tax Day', dayOff: false })
     expect(makeIDeploy(time, undefined, holiday)).toBe(true)
     expect(dayRule(time, holiday)).toBe('deploy')
+  })
+
+  it("gives the territories their own holidays, not the mainland's", () => {
+    // Discovery of Puerto Rico, 19 Nov: a day off in San Juan only.
+    expect(holidayFor(on('America/Puerto_Rico', '2026-11-19'), 'pcm')).toMatchObject({
+      dayOff: true,
+      country: 'PR'
+    })
+    expect(holidayFor(on('America/New_York', '2026-11-19'), 'pcm')).toBeNull()
+    expect(holidayFor(on('Pacific/Guam', '2026-07-21'), 'pcm')?.name).toBe('Liberation Day')
+    expect(holidayFor(on('America/St_Thomas', '2026-03-31'), 'pcm')?.name).toBe('Transfer Day')
+    // American spelling even where the data only says "Labour Day".
+    expect(holidayFor(on('Pacific/Pago_Pago', '2026-09-07'), 'pcm')?.name).toBe('Labor Day')
   })
 
   it('has nothing on an ordinary day', () => {

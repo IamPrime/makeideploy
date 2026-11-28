@@ -1,0 +1,47 @@
+# Holiday data. helpers/holidays-data.json holds holiday rules, not dates,
+# so new years need nothing. This checks monthly for a newer date-holidays
+# (a government added, moved or renamed a holiday), regenerates the data,
+# runs the tests and opens a pull request if anything changed.
+name: holiday data
+
+on:
+  schedule:
+    - cron: '0 6 1 * *' # 06:00 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Upgrade the holiday rules
+        run: npm install date-holidays@latest date-holidays-parser@latest
+      - name: Regenerate helpers/holidays-data.json
+        run: node scripts/build-holidays.mjs
+      - run: npm test
+      - name: Read the new version
+        id: v
+        run: echo "version=$(node -p "require('date-holidays/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/holiday-data
+          delete-branch: true
+          commit-message: 'fix(holidays): update holiday data to date-holidays ${{ steps.v.outputs.version }}'
+          title: 'fix(holidays): update holiday data to date-holidays ${{ steps.v.outputs.version }}'
+          body: |
+            Monthly refresh of the public-holiday rules from [date-holidays](https://github.com/commenthol/date-holidays/blob/master/CHANGELOG.md) (CC-BY-SA-4.0).
+
+            - `helpers/holidays-data.json` regenerated with `node scripts/build-holidays.mjs`
+            - Tests pass
+
+            Check the date-holidays changelog for the covered countries (NG, KE, TZ, ZA, ET, US, GB, PR, VI, GU, AS), then merge. The fix: prefix makes the next release a patch.
+          labels: dependencies

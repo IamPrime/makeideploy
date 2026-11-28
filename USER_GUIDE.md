@@ -65,7 +65,7 @@ For holiday (Thanksgiving, Christmas, Eid, Independence Day...), the holiday nam
 
 #### **Share Your Result**
 
-Tap the round share button for bottom-right corner. For phone (and most computers) e go open your share menu so you fit send am to WhatsApp, Slack, X or anywhere. If your browser no get share menu, e go copy the link and show "Link don copy!". The link wey you share go carry your language and timezone.
+Tap the round share button for bottom-right corner. For phone (and most computers) e go open your share menu so you fit send am to WhatsApp, Slack, X or anywhere. If your browser no get share menu, e go copy the link and show "Link don copy!". The link wey you share go carry your language and timezone, and the preview picture (for WhatsApp, X, Slack...) go show exactly wetin you see that moment: your city, YES/NO or the holiday, and your reason.
 
 #### **For Developers**
 
@@ -82,7 +82,7 @@ Every button and dropdown fit work with keyboard (Tab to move, Enter or Space to
 E go tell you "Yes, deploy na" if:
 - ✔️ Na Monday to Thursday (not Friday o)
 - ✔️ No be weekend (Saturday or Sunday for most places; for Saudi Arabia, Egypt and others na Friday–Saturday, for Afghanistan and Iran na Thursday–Friday)
-- ✔️ No be Christmas, New Year, or public holiday for your timezone country (Nigeria, Kenya, Tanzania, South Africa, Ethiopia, US, UK)
+- ✔️ No be Christmas, New Year, or public holiday for your timezone country (Nigeria, Kenya, Tanzania, South Africa, Ethiopia, US, UK, Puerto Rico, US Virgin Islands, Guam, American Samoa)
 - ✔️ Time no pass 4PM (16:00)
 - ✔️ No be 22nd of any month (especially Friday 22nd wey be cursed 🧿)
 - ✔️ No be my birthday eve or birthday (February 13th wey be special day)
@@ -276,6 +276,8 @@ https://makeideploy.today/api/og
 | `tz` | `Africa/Lagos` | Show reason for that timezone |
 | `date` | `2024-11-18` | Show reason for that date |
 | `lng` | `am` | Show reason in that language |
+| `at` | `1795701600000` | The moment to show (milliseconds since 1970, within the last year). The Share button add am |
+| `r` | `reason_holiday_0` | The reason to show, if e fit the answer for that moment. The Share button add am |
 
 #### **Examples How You Fit Use Am**
 
@@ -283,7 +285,7 @@ https://makeideploy.today/api/og
 ```
 https://makeideploy.today/api/og
 ```
-Show current UTC moment reason.
+Show current UTC moment: YES/NO (or holiday name) and reason, with the city for top corner.
 
 **Share with your timezone**
 ```
@@ -561,6 +563,9 @@ Display (show on screen + color)
 - **v2.4.0** — Local weekends (Friday–Saturday, Thursday–Friday and others) follow the timezone
 - **v2.4.0** — Naijá na always the default language; your pick save as `lng` cookie so the page arrive for your language
 - **v2.4.0** — Chrome install guide and timezone picker translated and grouped by region; page get main and footer landmarks
+- **v2.4.0** — Puerto Rico, US Virgin Islands, Guam and American Samoa get their own holidays
+- **v2.4.0** — Share preview show the sharer moment: city, YES/NO or holiday, and the same reason
+- **v2.4.0** — Releases: tags, GitHub releases and [CHANGELOG.md](CHANGELOG.md) from now on
 - **v2.3.0** — Theme follow your system setting; bigger buttons and text for phone; "Tap" hint for touch screens
 - **v2.3.0** — All six non-Pidgin translations rewritten from the Pidgin source; Amharic now use Ethiopic font
 - **v2.3.0** — Dev server no longer fixed to port 3001: `npm run dev` go pick free port

@@ -1,6 +1,10 @@
 // Regenerates helpers/holidays-data.json: the public-holiday rules for the
 // countries the site covers, cut from the full date-holidays data set so
-// only these few ship. Run after upgrading date-holidays:
+// only these few ship. The data holds rules ("fourth Thursday of November",
+// "Easter + 1", the lunar calendar for Eid), not dates, so every future year
+// works without a refresh. Regenerate only when date-holidays is upgraded
+// (a government adds or moves a holiday); the "Holiday data" workflow does
+// that monthly:
 //
 //   node scripts/build-holidays.mjs
 //
@@ -11,8 +15,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // Nigeria (Naijá, Yorùbá, Igbo, Hausa), Kenya and Tanzania (Kiswahili),
-// South Africa (isiZulu), Ethiopia (Amharic), plus the US and UK.
-export const COUNTRIES = ['NG', 'KE', 'TZ', 'ZA', 'ET', 'US', 'GB']
+// South Africa (isiZulu), Ethiopia (Amharic), the US and UK, and the US
+// territories with their own holidays: Puerto Rico, the US Virgin Islands,
+// Guam and American Samoa.
+export const COUNTRIES = ['NG', 'KE', 'TZ', 'ZA', 'ET', 'US', 'GB', 'PR', 'VI', 'GU', 'AS']
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 // The package doesn't export its data file, so read it from disk.

@@ -8,6 +8,7 @@ import { isDefaultWeekend, weekendFor, weekendInWeekOrder } from '../helpers/wee
 interface IWidget {
   now: Time
   reason: string
+  reasonKey: string
   deploy: boolean
   rule: DayRule
   holiday: Holiday | null
@@ -228,6 +229,7 @@ const Widget = (props: IWidget) => {
       <Share
         verdict={dayName ? `${verdict} (${dayName})` : verdict}
         reason={props.reason}
+        reasonKey={props.reasonKey}
         timezone={props.now.timezone}
       />
     </main>

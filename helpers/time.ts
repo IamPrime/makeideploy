@@ -16,6 +16,16 @@ export default class Time {
     }
   }
 
+  /**
+   * The clock in `timezone` at a given instant (ms since 1970), e.g. the
+   * moment someone pressed Share.
+   */
+  static at(timezone: string, ms: number): Time {
+    const time = new Time(timezone)
+    time.customDate = new Date(new Date(ms).toLocaleString('en-US', { timeZone: timezone }))
+    return time
+  }
+
   toObject() {
     return {
       timezone: this.timezone,

@@ -4,6 +4,7 @@ import { I18nContext } from '../pages/_app'
 interface IShare {
   verdict: string
   reason: string
+  reasonKey: string
   timezone: string
 }
 
@@ -16,7 +17,7 @@ interface IShare {
 // name (1.1.1, 4.1.2), the icon is drawn in the page's text colour (1.4.11),
 // and the target is 48px (2.5.8). The title gives sighted mouse users the
 // same name on hover.
-const Share = ({ verdict, reason, timezone }: IShare) => {
+const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
   const { t, locale } = React.useContext(I18nContext)
   const [copied, setCopied] = React.useState(false)
 
@@ -27,9 +28,11 @@ const Share = ({ verdict, reason, timezone }: IShare) => {
   }, [copied])
 
   const onShare = async () => {
+    // `at` and `r` freeze the preview image on this moment and this reason;
+    // whoever opens the link still sees the live answer for the timezone.
     const url = `${window.location.origin}/?lng=${encodeURIComponent(
       locale
-    )}&tz=${encodeURIComponent(timezone)}`
+    )}&tz=${encodeURIComponent(timezone)}&at=${Date.now()}&r=${encodeURIComponent(reasonKey)}`
     const text = `${t('tagline')} ${verdict}. ${reason}`
 
     if (typeof navigator.share === 'function') {

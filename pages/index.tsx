@@ -34,6 +34,8 @@ interface IPage {
   initialReasonKey: string
   origin: string
   holiday: PageHoliday | null
+  // From a Share link: the moment and reason the sharer saw, for the preview.
+  shared: { at: number; r: string } | null
 }
 
 const Page: React.FC<IPage> = ({
@@ -41,7 +43,8 @@ const Page: React.FC<IPage> = ({
   now: initialNow,
   initialReasonKey,
   origin,
-  holiday: serverHoliday
+  holiday: serverHoliday,
+  shared
 }) => {
   const [timezone, setTimezone] = useState<string>(tz)
   const [now, setNow] = useState<any>(
@@ -58,6 +61,9 @@ const Page: React.FC<IPage> = ({
 
     let newUrl = new URL(window.location.toString())
     newUrl.searchParams.set('tz', newTimezone)
+    // A shared moment belongs to the timezone it was shared from.
+    newUrl.searchParams.delete('at')
+    newUrl.searchParams.delete('r')
     Router.push(newUrl.pathname + newUrl.search)
 
     setTimezone(newTimezone)
@@ -101,6 +107,13 @@ const Page: React.FC<IPage> = ({
 
   const deploy = makeIDeploy(now, undefined, holiday)
 
+  const ogParams = new URLSearchParams({ lng: locale, tz })
+  if (shared) {
+    ogParams.set('at', String(shared.at))
+    ogParams.set('r', shared.r)
+  }
+  const ogImage = `${origin}/api/og?${ogParams}`
+
   return (
     <>
       <Head>
@@ -115,8 +128,10 @@ const Page: React.FC<IPage> = ({
           href={makeIDeployFavIcon(now, '', holiday)}
           sizes="32x32"
         />
-        <meta property="og:image" content={`${origin}/api/og?lng=${locale}`} />
-        <meta name="twitter:image" content={`${origin}/api/og?lng=${locale}`} />
+        {/* The preview shows the sharer's moment: their timezone, language
+            and, from a Share link, the instant and reason they saw. */}
+        <meta property="og:image" content={ogImage} />
+        <meta name="twitter:image" content={ogImage} />
         {/* Browser chrome takes the stage colour: green on a yes day, red on
             a no day, deeper in a dark system theme. Distinct keys: next/head
             otherwise keeps only one meta per name. */}
@@ -137,6 +152,7 @@ const Page: React.FC<IPage> = ({
         <Widget
           key={now.timezone}
           reason={t(reasonKey)}
+          reasonKey={reasonKey}
           now={now}
           deploy={deploy}
           rule={rule}
@@ -151,6 +167,17 @@ const Page: React.FC<IPage> = ({
       </div>
     </>
   )
+}
+
+// `at` (ms since 1970) and `r` (a reason key) from a Share link. Only shaped
+// here; /api/og checks the moment's range and that the reason fits.
+const sharedFrom = (query: Record<string, string | string[] | undefined>) => {
+  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
+  const at = Number(one(query.at))
+  const r = one(query.r)
+  return Number.isFinite(at) && at > 0 && r && /^reason_[a-z0-9_]+$/.test(r)
+    ? { at, r }
+    : null
 }
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -190,6 +217,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       tz: timezone,
       now: time ? time.toObject() : null,
       holiday,
+      shared: sharedFrom(context.query),
       initialReasonKey: pickReasonKey(time ? dayRule(time, today) : 'deploy'),
       // Resolved from the request, so it is right on any port or domain.
       origin: getBaseUrl(context.req)

@@ -1,0 +1,38 @@
+# Releases. Every push to master updates one "release" pull request that
+# bumps the version in package.json and adds the new commits to
+# CHANGELOG.md, worked out from the commit prefixes (feat: -> minor,
+# fix: -> patch, a "!" or BREAKING CHANGE -> major). Merging that pull
+# request tags the commit (v2.5.0, ...) and publishes a GitHub release with
+# the Chrome extension attached.
+name: release
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      - uses: actions/checkout@v4
+        if: ${{ steps.release.outputs.release_created }}
+
+      - name: Attach the Chrome extension
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd extension
+          zip -r ../makeideploy-extension.zip . -x 'README.md'
+          cd ..
+          gh release upload "${{ steps.release.outputs.tag_name }}" makeideploy-extension.zip --clobber

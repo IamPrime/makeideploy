@@ -176,13 +176,23 @@ https://makeideploy.today/api?tz=Africa/Nairobi&date=2026-12-12&lng=sw
 
 ### Holidays
 
-When the timezone belong to Nigeria, Kenya, Tanzania, South Africa, Ethiopia, the US or the UK, the site and API dey check that country public holidays (Thanksgiving, Labour Day, Eid, Independence Day and the rest). If na day off, the answer na **no** and the page turn red, with the holiday name instead of YES/NO and a small ✕ (or ✓ for yes) so the answer no depend on colour alone. Observances like Valentine's Day just show their name. `UTC` and other timezones only get the worldwide days (Christmas, New Year).
+When the timezone belong to Nigeria, Kenya, Tanzania, South Africa, Ethiopia, the US or the UK (plus Puerto Rico, the US Virgin Islands, Guam and American Samoa, wey get their own holidays like Puerto Rico Constitution Day and Guam Liberation Day), the site and API dey check that country public holidays (Thanksgiving, Labour Day, Eid, Independence Day and the rest). If na day off, the answer na **no** and the page turn red, with the holiday name instead of YES/NO and a small ✕ (or ✓ for yes) so the answer no depend on colour alone. Observances like Valentine's Day just show their name. `UTC` and other timezones only get the worldwide days (Christmas, New Year).
 
 Holiday names come for the country own language when e dey (Swahili for Kenya, Amharic for Ethiopia); otherwise na the official English name.
+
+**Upkeep:** `helpers/holidays-data.json` hold the holiday *rules* ("fourth Thursday of November", "Easter Monday", the lunar calendar for Eid), no be dates, so every new year work by itself. E only need update when government add, move or rename holiday: the **holiday data** workflow check [date-holidays](https://github.com/commenthol/date-holidays) every month and open pull request if anything change. Moon-sighting holidays (Eid, Mawlid) dey calculated, so the official date fit differ by one day from wetin government announce.
 
 ### Weekends
 
 No be everywhere weekend na Saturday and Sunday. For countries wey rest Friday–Saturday (Saudi Arabia, Egypt, Israel, Bangladesh, Algeria and others), Thursday–Friday (Afghanistan, Iran), only Friday (Djibouti), only Saturday (Nepal) or Friday and Sunday (Brunei), the answer follow the local weekend: Sunday fit be work day, and the "no deploy before weekend" day move to the last work day (Thursday for Riyadh). The page show the local weekend under the answer, like `Weekend na Fri–Sat`. The list dey for `helpers/weekends.ts`.
+
+### Share image
+
+`/api/og` draw the link preview (1200×630). E take `tz`, `lng` and `date` like the API, plus two wey the Share button add: `at` (the moment you press Share, milliseconds since 1970) and `r` (the reason wey you see). So the preview show exactly wetin you see: your timezone, language, YES/NO or holiday, and your reason. Whoever open the link still see the live answer.
+
+```text
+https://makeideploy.today/api/og?tz=America/New_York&lng=pcm&at=1795701600000&r=reason_holiday_0
+```
 
 ## API Response
 
@@ -217,6 +227,12 @@ Example response:
 Favicon created by **emilegraphics** from the NOUN Project at [favicon-credit]
 
 Public holiday data from [date-holidays](https://github.com/commenthol/date-holidays) © its contributors, licensed [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/). The subset for our countries dey for `helpers/holidays-data.json`; regenerate am with `node scripts/build-holidays.mjs`.
+
+## Releases
+
+Versions follow [semver](https://semver.org) and come from the commit messages ([Conventional Commits](https://www.conventionalcommits.org)): `feat:` na new minor version, `fix:` na patch, `feat!:` or `BREAKING CHANGE` na major. `docs:` and `chore:` no trigger release.
+
+Every push to `master` update one **release pull request** (from [release-please](https://github.com/googleapis/release-please)) wey bump `package.json` and write [CHANGELOG.md](CHANGELOG.md). Merge am when you ready to ship: e go tag the commit (`v2.5.0`, ...) and publish a [GitHub release](https://github.com/IamPrime/makeideploy/releases) with the Chrome extension zip attached.
 
 ## 🔐 Privacy Policy
 

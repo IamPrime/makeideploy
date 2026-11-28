@@ -33,7 +33,7 @@ A Pidgin-English take on shouldideploy that speaks seven African languages: Nige
 
 ## Capabilities and Constraints
 
-- Next.js (pages router), React 18, TypeScript, deployed on Vercel with Vercel Analytics.
+- Next.js 16 (pages router), React 19, TypeScript, deployed on Vercel with Vercel Analytics.
 - Verdict logic in `helpers/time.ts`: Thursday/Friday afternoons, Fridays, weekends, the 22nd, Christmas Eve/Christmas, New Year, and a Feb 12–13 birthday each have their own reason sets.
 - Timezone switchable via the `tz` query param; the verdict and favicon follow it.
 - Press Space or click to get a new reason.
