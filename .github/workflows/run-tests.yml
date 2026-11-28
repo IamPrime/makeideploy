@@ -1,20 +1,51 @@
+# Tests and coverage. Every push to master and every pull request runs the
+# tests with coverage (Jest fails below 90%, see jest.config.ts). Pull
+# requests from this repo also get a coverage report comment.
+#
+# `pull_request`, not `pull_request_target`: a pull request's code runs with
+# a read-only token and no secrets, so a stranger's pull request can't use
+# this repo's write access.
 name: coverage
 on:
   push:
     branches: [master]
-  pull_request_target:
-    types: [opened, reopened, synchronize]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
-  Coverage-report:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx jest --coverage --ci
+
+  report:
+    # Forks and Dependabot get a read-only token that can't comment.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
       - uses: ArtiomTr/jest-coverage-report-action@v2.3.0
         with:
-          #coverage-file: ./test_reports/report.json
-          # base-coverage-file: coverage/report-final.json
-          test-script: npm test
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          test-script: npx jest
           annotations: none
           threshold: 90
-          github-token: ${{ secrets.GH_COVERAGE }}
