@@ -1,8 +1,6 @@
 # [makeideploy.today]
 
-FOSSA Status - [fossa-url]
-FOSSA License Badge - [fossa-license-badge]
-FOSSA Security Badge - [fossa-security-badge]
+[![FOSSA licence check][fossa-license-badge]][fossa-url] [![FOSSA security check][fossa-security-badge]][fossa-url]
 
 ## Wetin Dis Repo Be About 🚀
 
@@ -247,12 +245,12 @@ See our complete [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for details on:
 
 Abeg check am for [license-link] || WTFPL - You fit do anytin wey you want with dis code!
 
-- [makeideploy.today]: https://makeideploy.today
-- [fossa-security-badge]: https://app.fossa.com/api/projects/git%2Bgithub.com%2FIamPrime%2Fmakeideploy.svg?type=shield&issueType=security
-- [fossa-url]: https://app.fossa.com/projects/git%2Bgithub.com%2FIamPrime%2Fmakeideploy/refs/branch/master/4fb86dd32bd7365637daf5b4f689347539ab742f
-- [fossa-license-badge]: https://app.fossa.com/api/projects/git%2Bgithub.com%2FIamPrime%2Fmakeideploy.svg?type=shield&issueType=license
-- [reasons.ts]: https://github.com/IamPrime/makeideploy/blob/master/helpers/reasons.ts
-- [api-endpoint]: https://makeideploy.today/api
-- [favicon-credit]: https://thenounproject.com/search/?q=dot&i=1359410
-- [license-link]: https://github.com/IamPrime/makeideploy/blob/master/LICENSE
+[makeideploy.today]: https://makeideploy.today
+[fossa-security-badge]: https://app.fossa.com/api/projects/git%2Bgithub.com%2FIamPrime%2Fmakeideploy.svg?type=shield&issueType=security
+[fossa-url]: https://app.fossa.com/projects/git%2Bgithub.com%2FIamPrime%2Fmakeideploy
+[fossa-license-badge]: https://app.fossa.com/api/projects/git%2Bgithub.com%2FIamPrime%2Fmakeideploy.svg?type=shield&issueType=license
+[reasons.ts]: https://github.com/IamPrime/makeideploy/blob/master/helpers/reasons.ts
+[api-endpoint]: https://makeideploy.today/api
+[favicon-credit]: https://thenounproject.com/search/?q=dot&i=1359410
+[license-link]: https://github.com/IamPrime/makeideploy/blob/master/LICENSE
 <!-- End of README.md -->
