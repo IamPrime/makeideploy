@@ -20,13 +20,16 @@ import { holidayFor } from '../../helpers/holidays'
 //
 // Node runtime: the holiday engine is too heavy for the edge.
 
-const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
+const first = (v: string | string[] | undefined) =>
+  Array.isArray(v) ? v[0] : v
 
 // A shared moment from the last year (or a minute ahead, for clock skew).
 const sharedMoment = (value: string | undefined) => {
   const ms = Number(value)
   const now = Date.now()
-  return Number.isFinite(ms) && ms > now - 366 * 864e5 && ms < now + 6e4 ? ms : null
+  return Number.isFinite(ms) && ms > now - 366 * 864e5 && ms < now + 6e4
+    ? ms
+    : null
 }
 
 // General Sans has no combining accents, so text that still has some after
@@ -37,24 +40,37 @@ const faceFor = (text: string) =>
 
 // The renderer can't lift those accents above capitals (they'd sit on the
 // letters), so such text keeps its own case instead of going uppercase.
-const caseFor = (text: string) => (faceFor(text) === FACES ? 'uppercase' : 'none') as 'uppercase' | 'none'
+const caseFor = (text: string) =>
+  (faceFor(text) === FACES ? 'uppercase' : 'none') as 'uppercase' | 'none'
 
 // "Africa/Lagos" -> "Lagos"
-const placeName = (timezone: string) => timezone.split('/').pop()!.replace(/_/g, ' ')
+const placeName = (timezone: string) =>
+  timezone.split('/').pop()!.replace(/_/g, ' ')
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse
+) {
   const origin = getBaseUrl(req)
   const queryTz = first(req.query.tz)
   const queryDate = first(req.query.date)
   const queryLng = first(req.query.lng)
   const at = sharedMoment(first(req.query.at))
 
-  const [generalSansData, notoSansData, notoSansEthiopicData] = await Promise.all([
-    fetch(new URL('/fonts/GeneralSans-Bold.otf', origin)).then(r => r.arrayBuffer()),
-    fetch(new URL('/fonts/NotoSans-Bold.ttf', origin)).then(r => r.arrayBuffer()),
-    fetch(new URL('/fonts/NotoSansEthiopic-Bold.ttf', origin)).then(r => r.arrayBuffer()),
-  ])
-  const lng = queryLng && SUPPORTED_LOCALES.includes(queryLng) ? queryLng : 'pcm'
+  const [generalSansData, notoSansData, notoSansEthiopicData] =
+    await Promise.all([
+      fetch(new URL('/fonts/GeneralSans-Bold.otf', origin)).then((r) =>
+        r.arrayBuffer()
+      ),
+      fetch(new URL('/fonts/NotoSans-Bold.ttf', origin)).then((r) =>
+        r.arrayBuffer()
+      ),
+      fetch(new URL('/fonts/NotoSansEthiopic-Bold.ttf', origin)).then((r) =>
+        r.arrayBuffer()
+      )
+    ])
+  const lng =
+    queryLng && SUPPORTED_LOCALES.includes(queryLng) ? queryLng : 'pcm'
   const messages = getMessages(lng)
   const t = (key: string) => messages[key] || key
   const timezone =
@@ -81,7 +97,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     : rule === 'christmas' || rule === 'newyear'
       ? t(`rule_${rule}`)
       : null
-  const stampText = (dayName ?? t(deploy ? 'verdict_yes' : 'verdict_no')).normalize('NFC')
+  const stampText = (
+    dayName ?? t(deploy ? 'verdict_yes' : 'verdict_no')
+  ).normalize('NFC')
   const reasonText = t(reasonKey).normalize('NFC')
   const ink = makeIDeployFontTheme(time)
   const stage = makeIDeployColorTheme(time, holiday)
@@ -246,9 +264,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       width: 1200,
       height: 630,
       fonts: [
-        { name: 'GeneralSans', data: generalSansData, weight: 700, style: 'normal' },
+        {
+          name: 'GeneralSans',
+          data: generalSansData,
+          weight: 700,
+          style: 'normal'
+        },
         { name: 'NotoSans', data: notoSansData, weight: 700, style: 'normal' },
-        { name: 'NotoSansEthiopic', data: notoSansEthiopicData, weight: 400, style: 'normal' }
+        {
+          name: 'NotoSansEthiopic',
+          data: notoSansEthiopicData,
+          weight: 400,
+          style: 'normal'
+        }
       ]
     }
   )

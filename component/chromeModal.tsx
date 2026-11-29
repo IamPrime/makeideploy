@@ -16,7 +16,11 @@ const GUIDE_URL = `${REPO_URL}/blob/master/CHROME_INSTALL.md`
 const fill = (text: string, parts: Record<string, React.ReactNode>) =>
   text.split(/(\{\w+\})/).map((chunk, i) => {
     const key = chunk.match(/^\{(\w+)\}$/)?.[1]
-    return <React.Fragment key={i}>{key && key in parts ? parts[key] : chunk}</React.Fragment>
+    return (
+      <React.Fragment key={i}>
+        {key && key in parts ? parts[key] : chunk}
+      </React.Fragment>
+    )
   })
 
 const ChromeModal: React.FC<ChromeModalProps> = ({ onClose }) => {
@@ -45,7 +49,10 @@ const ChromeModal: React.FC<ChromeModalProps> = ({ onClose }) => {
       const first = items[0]
       const last = items[items.length - 1]
       const active = document.activeElement
-      if (event.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+      if (
+        event.shiftKey &&
+        (active === first || !dialogRef.current.contains(active))
+      ) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && active === last) {
@@ -84,8 +91,19 @@ const ChromeModal: React.FC<ChromeModalProps> = ({ onClose }) => {
             aria-label={t('close')}
             onClick={onClose}
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M5 5l10 10M15 5L5 15"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
             </svg>
           </button>
         </div>
@@ -109,7 +127,11 @@ const ChromeModal: React.FC<ChromeModalProps> = ({ onClose }) => {
             </span>
           </li>
           <li>
-            <span>{fill(t('chrome_step_2'), { url: <code>chrome://extensions</code> })}</span>
+            <span>
+              {fill(t('chrome_step_2'), {
+                url: <code>chrome://extensions</code>
+              })}
+            </span>
           </li>
           <li>
             <span>

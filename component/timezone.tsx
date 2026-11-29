@@ -30,7 +30,12 @@ const cityLabel = (name: string, inRegion: boolean) =>
     .join(' / ')
     .replace(/_/g, ' ')
 
-const Timezone: React.FC<ITimezone> = ({ onChange, timezone, label, otherLabel }) => {
+const Timezone: React.FC<ITimezone> = ({
+  onChange,
+  timezone,
+  label,
+  otherLabel
+}) => {
   const groups = useMemo(() => {
     const byRegion: Record<string, string[]> = {}
     const others: string[] = []

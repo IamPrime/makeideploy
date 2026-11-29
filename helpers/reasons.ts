@@ -45,9 +45,12 @@ export const RULE_REASON_KEYS: Record<DayRule, string[]> = {
   // Where the weekend isn't Saturday–Sunday, the Friday and weekend pools
   // apply without the reasons that name a day ("Why you no wait till
   // Monday?", "today na Friday o"), which would be wrong there.
-  weekend_eve: keys('reason_friday_', 14).filter((k) => k !== 'reason_friday_11'),
+  weekend_eve: keys('reason_friday_', 14).filter(
+    (k) => k !== 'reason_friday_11'
+  ),
   weekend_local: keys('reason_weekend_', 7).filter(
-    (k) => !['reason_weekend_1', 'reason_weekend_4', 'reason_weekend_5'].includes(k)
+    (k) =>
+      !['reason_weekend_1', 'reason_weekend_4', 'reason_weekend_5'].includes(k)
   ),
   birthday_eve: keys('reason_birthday_eve_', 4),
   birthday: keys('reason_birthday_', 4)

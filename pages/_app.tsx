@@ -55,7 +55,11 @@ function App({ Component, pageProps }: AppProps) {
   React.useEffect(() => {
     if (!hasServerLocale) return
     if (serverMessages) {
-      setCatalog((c) => (c[serverLocale] ? c : { ...c, [serverLocale]: serverMessages }))
+      // Follows new server props after a navigation, not a render loop.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCatalog((c) =>
+        c[serverLocale] ? c : { ...c, [serverLocale]: serverMessages }
+      )
     }
     setLocaleState(serverLocale)
   }, [hasServerLocale, serverLocale, serverMessages])
@@ -106,7 +110,14 @@ function App({ Component, pageProps }: AppProps) {
     try {
       const legacy = localStorage.getItem('locale')
       const hasQuery = new URL(window.location.href).searchParams.has('lng')
-      if (legacy && loaders[legacy] && !readCookie(LOCALE_COOKIE) && !hasQuery) {
+      if (
+        legacy &&
+        loaders[legacy] &&
+        !readCookie(LOCALE_COOKIE) &&
+        !hasQuery
+      ) {
+        // localStorage is browser-only, so this runs once after mount.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLocale(legacy)
       }
     } catch (e) {}
@@ -123,8 +134,7 @@ function App({ Component, pageProps }: AppProps) {
 
   const t = React.useCallback(
     (key: string, vars?: Record<string, string>) => {
-      const raw =
-        messages[key] || (pcmMessages as Messages)[key] || key
+      const raw = messages[key] || (pcmMessages as Messages)[key] || key
       if (!vars) return raw
       return Object.keys(vars).reduce(
         (s, k) => s.replace(new RegExp(`{${k}}`, 'g'), vars[k]),

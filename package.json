@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start",
     "test": "jest",
-    "lint": "next lint --dir  pages --dir component --dir helpers --dir tests",
+    "lint": "eslint pages component helpers tests",
     "format": "prettier-eslint --write $PWD/'**/*.js'",
     "generate:icons": "python extension/generate-icons.py",
     "build:extension": "python extension/build-extension.py"
@@ -24,7 +24,6 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.29.13",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
@@ -34,7 +33,6 @@
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-react": "^7.37.5",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "lint-staged": "^17.6.3",

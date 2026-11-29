@@ -33,14 +33,17 @@ describe('Saturday–Sunday stays as it was', () => {
 })
 
 describe('Friday–Saturday (Riyadh, Cairo, Jerusalem, Dhaka, ...)', () => {
-  it.each(['Asia/Riyadh', 'Africa/Cairo', 'Asia/Jerusalem', 'Asia/Dhaka'])('%s', (tz) => {
-    expect(rule(tz, '2026-11-26')).toBe('weekend_eve') // Thursday
-    expect(deploy(tz, '2026-11-26')).toBe(false)
-    expect(rule(tz, '2026-11-27')).toBe('weekend_local') // Friday
-    expect(rule(tz, '2026-11-28')).toBe('weekend_local') // Saturday
-    expect(rule(tz, '2026-11-29')).toBe('deploy') // Sunday is a work day
-    expect(deploy(tz, '2026-11-29')).toBe(true)
-  })
+  it.each(['Asia/Riyadh', 'Africa/Cairo', 'Asia/Jerusalem', 'Asia/Dhaka'])(
+    '%s',
+    (tz) => {
+      expect(rule(tz, '2026-11-26')).toBe('weekend_eve') // Thursday
+      expect(deploy(tz, '2026-11-26')).toBe(false)
+      expect(rule(tz, '2026-11-27')).toBe('weekend_local') // Friday
+      expect(rule(tz, '2026-11-28')).toBe('weekend_local') // Saturday
+      expect(rule(tz, '2026-11-29')).toBe('deploy') // Sunday is a work day
+      expect(deploy(tz, '2026-11-29')).toBe(true)
+    }
+  )
 })
 
 describe('Thursday–Friday (Kabul, Tehran)', () => {

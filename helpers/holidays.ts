@@ -20,7 +20,7 @@ type DataHoliday = {
 
 // Loaded with require: the package's own type declarations don't parse
 // (`export default namespace`), and an import would make tsc read them.
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+
 const parser = require('date-holidays-parser')
 const Holidays = parser.default ?? parser
 
@@ -119,7 +119,9 @@ export function holidayFor(time: Time | null, locale: string): Holiday | null {
   const list = (yearCache[key] ??= hd.getHolidays(year, lang) as DataHoliday[])
 
   // School holidays don't close offices, so they don't count.
-  const todays = list.filter((h) => h.date.startsWith(ymd) && h.type !== 'school')
+  const todays = list.filter(
+    (h) => h.date.startsWith(ymd) && h.type !== 'school'
+  )
   if (todays.length === 0) return null
 
   const isDayOff = (h: DataHoliday) => h.type === 'public' || h.type === 'bank'

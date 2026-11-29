@@ -28,18 +28,27 @@ describe('getBaseUrl', () => {
 
   it('prefers NEXT_PUBLIC_SITE_URL', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://makeideploy.today'
-    expect(getBaseUrl({ headers: { host: 'localhost:3000' } })).toBe('https://makeideploy.today')
+    expect(getBaseUrl({ headers: { host: 'localhost:3000' } })).toBe(
+      'https://makeideploy.today'
+    )
   })
 
   it('uses the host the request came in on', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL
-    expect(getBaseUrl({ headers: { host: 'localhost:3002' } })).toBe('http://localhost:3002')
+    expect(getBaseUrl({ headers: { host: 'localhost:3002' } })).toBe(
+      'http://localhost:3002'
+    )
     expect(
       getBaseUrl({
-        headers: { 'x-forwarded-host': 'preview.example.com, proxy', 'x-forwarded-proto': ['https'] }
+        headers: {
+          'x-forwarded-host': 'preview.example.com, proxy',
+          'x-forwarded-proto': ['https']
+        }
       })
     ).toBe('https://preview.example.com')
-    expect(getBaseUrl({ headers: { host: 'example.com' } })).toBe('https://example.com')
+    expect(getBaseUrl({ headers: { host: 'example.com' } })).toBe(
+      'https://example.com'
+    )
   })
 
   it('falls back to Vercel, then localhost', () => {
@@ -59,7 +68,9 @@ describe('makeIDeploy and its theme helpers', () => {
 
   it('checks the date when one is given', () => {
     expect(makeIDeploy(lagosThursday, lagosThursday.getDate())).toBe(true)
-    expect(makeIDeploy(lagosThursday, new Date('2026-11-25T12:00:00'))).toBe(false)
+    expect(makeIDeploy(lagosThursday, new Date('2026-11-25T12:00:00'))).toBe(
+      false
+    )
   })
 
   it('a day off is always NO', () => {
@@ -69,10 +80,14 @@ describe('makeIDeploy and its theme helpers', () => {
   it('colours, ink and favicon follow the answer', () => {
     expect(makeIDeployColorTheme(lagosThursday)).toBe(STAGE_COLORS.yes.light)
     expect(makeIDeployColorTheme(lagosSaturday)).toBe(STAGE_COLORS.no.light)
-    expect(makeIDeployColorTheme(lagosThursday, thanksgiving)).toBe(STAGE_COLORS.no.light)
+    expect(makeIDeployColorTheme(lagosThursday, thanksgiving)).toBe(
+      STAGE_COLORS.no.light
+    )
     expect(makeIDeployFontTheme(lagosThursday)).toBe('#ffffff')
     expect(makeIDeployFavIcon(lagosThursday)).toBe('/dots.png')
-    expect(makeIDeployFavIcon(lagosSaturday, 'https://x.test')).toBe('https://x.test/dots-red.png')
+    expect(makeIDeployFavIcon(lagosSaturday, 'https://x.test')).toBe(
+      'https://x.test/dots-red.png'
+    )
   })
 })
 
@@ -83,12 +98,20 @@ describe('reasons', () => {
 
   it('dayHelper gives the Pidgin pool for the rule by default', () => {
     const pool = dayHelper(lagosSaturday)
-    expect(pool).toContain((pcm as Record<string, string>)[RULE_REASON_KEYS.weekend[0]])
+    expect(pool).toContain(
+      (pcm as Record<string, string>)[RULE_REASON_KEYS.weekend[0]]
+    )
   })
 
   it('dayHelper uses the holiday pool on a day off, in the given language', () => {
-    const pool = dayHelper(lagosThursday, getLocalizedReasons('sw'), thanksgiving)
-    expect(pool).toContain((sw as Record<string, string>)[RULE_REASON_KEYS.holiday[0]])
+    const pool = dayHelper(
+      lagosThursday,
+      getLocalizedReasons('sw'),
+      thanksgiving
+    )
+    expect(pool).toContain(
+      (sw as Record<string, string>)[RULE_REASON_KEYS.holiday[0]]
+    )
   })
 
   it('pickReasonKey avoids repeating the current reason', () => {

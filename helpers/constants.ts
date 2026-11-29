@@ -3,7 +3,9 @@ import { buildReasons, DayRule } from './reasons'
 import { isDefaultWeekend, lastWorkdayOf } from './weekends'
 import pcmMessages from '../locales/pcm.json'
 
-const pcmReasons = buildReasons((key) => (pcmMessages as Record<string, string>)[key] || key)
+const pcmReasons = buildReasons(
+  (key) => (pcmMessages as Record<string, string>)[key] || key
+)
 
 type RequestLike = {
   headers: Record<string, string | string[] | undefined>
@@ -22,11 +24,15 @@ const firstHeader = (value: string | string[] | undefined) =>
 export function getBaseUrl(req?: RequestLike) {
   if (typeof window !== 'undefined') return window.location.origin
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
-  const host = firstHeader(req?.headers['x-forwarded-host']) || firstHeader(req?.headers.host)
+  const host =
+    firstHeader(req?.headers['x-forwarded-host']) ||
+    firstHeader(req?.headers.host)
   if (host) {
     const proto =
       firstHeader(req?.headers['x-forwarded-proto']) ||
-      (host.startsWith('localhost') || host.startsWith('127.') ? 'http' : 'https')
+      (host.startsWith('localhost') || host.startsWith('127.')
+        ? 'http'
+        : 'https')
     return `${proto}://${host}`
   }
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
@@ -100,7 +106,9 @@ export const makeIDeployFavIcon = function (
   base = '',
   holiday?: Holiday | null
 ) {
-  return makeIDeploy(time, undefined, holiday) ? `${base}/dots.png` : `${base}/dots-red.png`
+  return makeIDeploy(time, undefined, holiday)
+    ? `${base}/dots.png`
+    : `${base}/dots-red.png`
 }
 
 export const getRandom = function ranDay(list: string | string[]) {
@@ -168,7 +176,8 @@ export function dayRule(time: Time, holiday?: Holiday | null): DayRule {
     // (Thursday in Riyadh, Wednesday in Kabul).
     return 'weekend_eve'
   }
-  if (time.naWeekend()) return isDefaultWeekend(weekend) ? 'weekend' : 'weekend_local'
+  if (time.naWeekend())
+    return isDefaultWeekend(weekend) ? 'weekend' : 'weekend_local'
   if (time.naAfternoon()) return 'afternoon'
   return 'deploy'
 }

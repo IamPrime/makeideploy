@@ -78,7 +78,8 @@ const Page: React.FC<IPage> = ({
   const holiday: Holiday | null =
     serverHoliday && tz === timezone
       ? {
-          name: serverHoliday.names[locale] || serverHoliday.names[DEFAULT_LOCALE],
+          name:
+            serverHoliday.names[locale] || serverHoliday.names[DEFAULT_LOCALE],
           dayOff: serverHoliday.dayOff,
           country: serverHoliday.country
         }
@@ -172,7 +173,8 @@ const Page: React.FC<IPage> = ({
 // `at` (ms since 1970) and `r` (a reason key) from a Share link. Only shaped
 // here; /api/og checks the moment's range and that the reason fits.
 const sharedFrom = (query: Record<string, string | string[] | undefined>) => {
-  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
+  const one = (v: string | string[] | undefined) =>
+    Array.isArray(v) ? v[0] : v
   const at = Number(one(query.at))
   const r = one(query.r)
   return Number.isFinite(at) && at > 0 && r && /^reason_[a-z0-9_]+$/.test(r)

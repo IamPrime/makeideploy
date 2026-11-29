@@ -7,7 +7,11 @@ import {
   makeIDeployFavIcon
 } from '../../../helpers/constants'
 import Time from '../../../helpers/time'
-import { getLocalizedReasons, getMessages, SUPPORTED_LOCALES } from '../../../helpers/locale'
+import {
+  getLocalizedReasons,
+  getMessages,
+  SUPPORTED_LOCALES
+} from '../../../helpers/locale'
 import { holidayFor } from '../../../helpers/holidays'
 
 export default (req: NextApiRequest, res: NextApiResponse) => {

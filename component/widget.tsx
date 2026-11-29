@@ -3,7 +3,11 @@ import Time from '../helpers/time'
 import Share from './share'
 import { DayRule } from '../helpers/reasons'
 import type { Holiday } from '../helpers/constants'
-import { isDefaultWeekend, weekendFor, weekendInWeekOrder } from '../helpers/weekends'
+import {
+  isDefaultWeekend,
+  weekendFor,
+  weekendInWeekOrder
+} from '../helpers/weekends'
 
 interface IWidget {
   now: Time
@@ -79,6 +83,8 @@ const Widget = (props: IWidget) => {
   const [localZone, setLocalZone] = React.useState<string | null>(null)
   React.useEffect(() => {
     try {
+      // Browser-only, read after mount so the first render matches the server.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLocalZone(Intl.DateTimeFormat().resolvedOptions().timeZone || null)
     } catch (e) {}
   }, [])
@@ -104,7 +110,9 @@ const Widget = (props: IWidget) => {
       const target = event.target as HTMLElement | null
       if (
         target &&
-        target.closest('button, select, input, textarea, a, [contenteditable="true"]')
+        target.closest(
+          'button, select, input, textarea, a, [contenteditable="true"]'
+        )
       ) {
         return
       }
@@ -147,7 +155,11 @@ const Widget = (props: IWidget) => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                {props.deploy ? <path d="M3 8.5l3.2 3.2L13 4.8" /> : <path d="M4 4l8 8M12 4l-8 8" />}
+                {props.deploy ? (
+                  <path d="M3 8.5l3.2 3.2L13 4.8" />
+                ) : (
+                  <path d="M4 4l8 8M12 4l-8 8" />
+                )}
               </svg>
               {dayName}
             </>
@@ -178,9 +190,7 @@ const Widget = (props: IWidget) => {
           </>
         )}
         {!(observance && props.rule === 'deploy') && (
-          <span>
-            {t(`rule_${props.rule}`)}
-          </span>
+          <span>{t(`rule_${props.rule}`)}</span>
         )}
         <span className="why-sep" aria-hidden="true">
           ·
@@ -220,8 +230,10 @@ const Widget = (props: IWidget) => {
         >
           <span className="hint-pointer">
             {t('press')}{' '}
-            <span className="space-btn" suppressHydrationWarning>{t('space')}</span> {t('or')}{' '}
-            {t('click')}
+            <span className="space-btn" suppressHydrationWarning>
+              {t('space')}
+            </span>{' '}
+            {t('or')} {t('click')}
           </span>
           <span className="hint-touch">{t('tap_hint')}</span>
         </button>

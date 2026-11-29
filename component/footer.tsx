@@ -20,6 +20,8 @@ const Footer = (props: IFooter) => {
   const [chosen, setChosen] = React.useState<boolean>(false)
 
   React.useEffect(() => {
+    // Browser-only (localStorage, matchMedia): read after mount so the
+    // server and first client render match.
     // Same rule as the pre-paint script in _document: the saved choice,
     // else the system setting.
     let initial = 'light'
@@ -27,6 +29,7 @@ const Footer = (props: IFooter) => {
       const stored = localStorage.getItem('theme')
       if (stored) {
         initial = stored
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setChosen(true)
       } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
         initial = 'dark'
@@ -47,7 +50,10 @@ const Footer = (props: IFooter) => {
     } catch (e) {}
   }, [theme, isMounted, chosen])
 
-  const closeChromeModal = React.useCallback(() => setShowChromeModal(false), [])
+  const closeChromeModal = React.useCallback(
+    () => setShowChromeModal(false),
+    []
+  )
 
   const handleLocaleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setLocale(e.target.value)
@@ -87,7 +93,11 @@ const Footer = (props: IFooter) => {
             }`}
             title={t('toggle_theme')}
           >
-            {isMounted ? (theme === 'dark' ? t('dark') : t('light')) : t('light')}
+            {isMounted
+              ? theme === 'dark'
+                ? t('dark')
+                : t('light')
+              : t('light')}
           </button>
         </li>
         <li suppressHydrationWarning>
@@ -102,13 +112,27 @@ const Footer = (props: IFooter) => {
           >
             {/* Each language in its own name, so a reader can find theirs
                 without knowing the code. */}
-            <option value="pcm" lang="pcm">Naijá</option>
-            <option value="sw" lang="sw">Kiswahili</option>
-            <option value="yo" lang="yo">Yorùbá</option>
-            <option value="ig" lang="ig">Igbo</option>
-            <option value="ha" lang="ha">Hausa</option>
-            <option value="zu" lang="zu">isiZulu</option>
-            <option value="am" lang="am">አማርኛ</option>
+            <option value="pcm" lang="pcm">
+              Naijá
+            </option>
+            <option value="sw" lang="sw">
+              Kiswahili
+            </option>
+            <option value="yo" lang="yo">
+              Yorùbá
+            </option>
+            <option value="ig" lang="ig">
+              Igbo
+            </option>
+            <option value="ha" lang="ha">
+              Hausa
+            </option>
+            <option value="zu" lang="zu">
+              isiZulu
+            </option>
+            <option value="am" lang="am">
+              አማርኛ
+            </option>
           </select>
         </li>
       </ul>

@@ -1,7 +1,16 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import Time from '../../helpers/time'
-import { getRandom, dayHelper, makeIDeploy, makeIDeployColorTheme } from '../../helpers/constants'
-import { getLocalizedReasons, getMessages, SUPPORTED_LOCALES } from '../../helpers/locale'
+import {
+  getRandom,
+  dayHelper,
+  makeIDeploy,
+  makeIDeployColorTheme
+} from '../../helpers/constants'
+import {
+  getLocalizedReasons,
+  getMessages,
+  SUPPORTED_LOCALES
+} from '../../helpers/locale'
 import { holidayFor } from '../../helpers/holidays'
 
 type ApiResponse = {
@@ -32,7 +41,10 @@ const allowCors =
     return await fn(req, res)
   }
 
-const handler = async (req: NextApiRequest, res: NextApiResponse<ApiResponse>) => {
+const handler = async (
+  req: NextApiRequest,
+  res: NextApiResponse<ApiResponse>
+) => {
   const timezone = (req.query.tz as string) || Time.DEFAULT_TIMEZONE
   const customDate = req.query.date as string
   const lng = SUPPORTED_LOCALES.includes(req.query.lng as string)

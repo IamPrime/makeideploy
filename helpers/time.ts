@@ -22,7 +22,9 @@ export default class Time {
    */
   static at(timezone: string, ms: number): Time {
     const time = new Time(timezone)
-    time.customDate = new Date(new Date(ms).toLocaleString('en-US', { timeZone: timezone }))
+    time.customDate = new Date(
+      new Date(ms).toLocaleString('en-US', { timeZone: timezone })
+    )
     return time
   }
 
