@@ -17,6 +17,8 @@ interface IWidget {
   rule: DayRule
   holiday: Holiday | null
   timezone: string
+  // A ?tz= that isn't a timezone; the page says which zone it shows instead.
+  unknownZone: string | null
   onUseTimezone: (timezone: string) => void
   onNewReason: () => void
 }
@@ -55,6 +57,41 @@ const weekendLabel = (weekend: number[], locale: string) => {
   const consecutive = days.length === 2 && (days[0] + 1) % 7 === days[1]
   return days.map(name).join(consecutive ? '–' : ', ')
 }
+
+// Characters a reader sees, so a Yorùbá tone mark or an emoji counts once.
+const graphemes = (word: string): number => {
+  const Segmenter = (Intl as any).Segmenter
+  return Segmenter
+    ? Array.from(
+        new Segmenter(undefined, { granularity: 'grapheme' }).segment(word)
+      ).length
+    : Array.from(word).length
+}
+
+// The reason's longest word, in characters. The CSS sizes the reason so that
+// word fits on one line: isiZulu, Kiswahili and Igbo build long words, and
+// none of the seven languages has a browser hyphenation dictionary.
+const longestWord = (text: string): number =>
+  Math.max(1, ...text.split(/\s+/).map(graphemes))
+
+// Emoji (with their joiners and variation selectors) in a reason.
+const EMOJI = new RegExp(
+  '(\\p{Extended_Pictographic}(?:\\uFE0F|\\u200D\\p{Extended_Pictographic})*)',
+  'u'
+)
+
+// Emoji sit a step smaller than the heavy capitals and on their baseline, so
+// they read as part of the line rather than pasted on top of it.
+const withEmoji = (text: string) =>
+  text.split(EMOJI).map((part, i) =>
+    i % 2 === 1 ? (
+      <span className="reason-emoji" key={i}>
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  )
 
 const Widget = (props: IWidget) => {
   const { t, locale } = React.useContext(I18nContext)
@@ -129,18 +166,26 @@ const Widget = (props: IWidget) => {
   return (
     <main className="item">
       <div className="question">
+        {/* The heading carries the answer for screen readers, so jumping
+            from heading to heading still lands on it; the stamp beside it
+            is the same answer drawn, and hidden from them. */}
         <h1 className="tagline" suppressHydrationWarning>
           {t('tagline')}
+          <span className="sr-only">
+            {' '}
+            {verdict}
+            {dayName ? `: ${dayName}` : ''}
+          </span>
         </h1>
         <p
           className={`verdict ${props.deploy ? 'verdict-yes' : 'verdict-no'}${
             dayName ? ' verdict-day' : ''
           }`}
+          aria-hidden="true"
           suppressHydrationWarning
         >
           {dayName ? (
             <>
-              <span className="sr-only">{verdict}: </span>
               {/* The name replaces YES/NO, so a drawn tick or cross carries
                   the answer for anyone who can't tell the green from the
                   red (WCAG 1.4.1). */}
@@ -168,13 +213,30 @@ const Widget = (props: IWidget) => {
           )}
         </p>
       </div>
-      <h2 id="text" className="reason" aria-live="polite">
-        {props.reason}
+      <h2
+        id="text"
+        className="reason"
+        aria-live="polite"
+        style={
+          { '--longest': longestWord(props.reason) } as React.CSSProperties
+        }
+      >
+        {withEmoji(props.reason)}
       </h2>
       {/* Why the answer is what it is, and for which timezone. The zone is a
           button to the picker; a second button offers the visitor's own
           zone when it differs. */}
       <p className="reason-why" suppressHydrationWarning>
+        {/* A ?tz= the page doesn't know: say so, and which zone it shows
+            instead, rather than quietly answering for another place. */}
+        {props.unknownZone && (
+          <span className="tz-unknown" role="status">
+            {t('tz_unknown', {
+              tz: props.unknownZone,
+              city: placeName(props.timezone)
+            })}
+          </span>
+        )}
         {/* An observance (Valentine's Day, Tax Day, ...) isn't a day off, so
             it names the day instead of "Work day, before 4pm". If another
             rule is deciding (weekend, after 4pm), that stays beside it so a

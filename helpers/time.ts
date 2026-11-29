@@ -225,3 +225,25 @@ export default class Time {
     return this.naChristmasEve() || this.naChristmas() || this.naNewYear()
   }
 }
+
+// Where the page's timezone came from (see resolveTimezone).
+export type TzSource = 'query' | 'ip' | 'default'
+
+// Which timezone the answer is for. A ?tz= link wins, so a shared link keeps
+// the sharer's zone. Otherwise the visitor's own: Vercel sends the zone it
+// locates the visitor's IP in. Without that (local dev, other hosts) it's
+// UTC here and the page switches to the browser's zone after load.
+export const resolveTimezone = (
+  asked: string | undefined,
+  ipZone: string | undefined
+): { timezone: string; tzSource: TzSource; unknownTz: string | null } => {
+  if (asked && Time.zoneExists(asked)) {
+    return { timezone: asked, tzSource: 'query', unknownTz: null }
+  }
+  // Kept short: it's shown back on the page.
+  const unknownTz = asked ? asked.slice(0, 64) : null
+  if (ipZone && Time.zoneExists(ipZone)) {
+    return { timezone: ipZone, tzSource: 'ip', unknownTz }
+  }
+  return { timezone: Time.DEFAULT_TIMEZONE, tzSource: 'default', unknownTz }
+}

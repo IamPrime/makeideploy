@@ -41,11 +41,13 @@ The whole page go change: question, YES/NO answer, reason and the buttons. Your 
 
 #### **Light or Dark**
 
-The page go follow your phone or computer setting (light or dark) by default. If you want change am, tap **Theme** for bottom of page. Once you change am, the page go remember your choice.
+The page go follow your phone or computer setting (light or dark) by default. If you want change am, tap the word after **How e go look** for bottom of page. Once you change am, the page go remember your choice.
 
 #### **Change Your Timezone**
 
-For bottom of page you go see dropdown wey say "Timezone". Select your timezone so the message go follow your location proper:
+The page go answer for your own timezone from the start: e use the timezone wey your connection show (or your browser own), so for Lagos you go see Lagos answer without touching anything. A link wey get `?tz=` always win, so shared link still show the sharer timezone. If the `?tz=` no be real timezone, the page go tell you ("We no sabi …") and show your own time instead.
+
+To check another place, use the dropdown wey say "Time for" for bottom of page:
 - Pick from list (e.g. `Africa/Lagos`, `America/New_York`, `Asia/Tokyo`)
 - The reason and color go change quick quick
 - URL go add `?tz=Your/Timezone` so you fit share am with your people
@@ -53,7 +55,7 @@ For bottom of page you go see dropdown wey say "Timezone". Select your timezone 
 
 #### **Get New Reason**
 
-On computer, press **Space** key or click the "Press Space or Click Mouse" button. On phone, tap the button under the reason. You go get another random reason. E fit show same thing again (na random), so carry go.
+On computer, press **Space** key or click the "Press Space abi click am" button. On phone, tap the button under the reason. You go get another random reason. E fit show same thing again (na random), so carry go.
 
 #### **YES or NO**
 
@@ -61,11 +63,11 @@ The answer dey for side of the question, so you no need guess:
 - **YES** = You fit deploy, go ahead. The whole page go turn **green**
 - **NO** = No be today o. The whole page go turn **red** (wait make you breathe reach ten)
 
-For holiday (Thanksgiving, Christmas, Eid, Independence Day...), the holiday name go show instead of YES or NO, with small **✓** (you fit deploy) or **✕** (no be today) for front, so you no need follow colour alone. Public holiday wey everybody dey house na always **✕** and red. Observance like Valentine's Day no be day off, so e go just show the name, and the line under the reason go talk "Observance".
+For holiday (Thanksgiving, Christmas, Eid, Independence Day...), the holiday name go show instead of YES or NO, with small **✓** (you fit deploy) or **✕** (no be today) for front, so you no need follow colour alone. Public holiday wey everybody dey house na always **✕** and red. Observance like Valentine's Day no be day off, so e go just show the name, and the line under the reason go talk "Special day, no be holiday".
 
 #### **Share Your Result**
 
-Tap the round share button for bottom-right corner. For phone (and most computers) e go open your share menu so you fit send am to WhatsApp, Slack, X or anywhere. If your browser no get share menu, e go copy the link and show "Link don copy!". The link wey you share go carry your language and timezone, and the preview picture (for WhatsApp, X, Slack...) go show exactly wetin you see that moment: your city, YES/NO or the holiday, and your reason.
+Tap the round share button for bottom-right corner. For phone (and most computers) e go open your share menu so you fit send am to WhatsApp, Slack, X or anywhere. If your browser no get share menu, e go copy the link and show "Link don copy!". If copy no work, e go tell you and give you "Post am for X" to share am there. The link wey you share go carry your language and timezone, and the preview picture (for WhatsApp, X, Slack...) go show exactly wetin you see that moment: your city, YES/NO or the holiday, and your reason. Whoever open the link the same day go see that same reason.
 
 #### **For Developers**
 

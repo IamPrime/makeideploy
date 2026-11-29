@@ -14,31 +14,50 @@ import {
 } from '../../../helpers/locale'
 import { holidayFor } from '../../../helpers/holidays'
 
+// Slack calls this from its own servers, so the caller's IP says nothing
+// about the person: the timezone comes from the command text (`/makeideploy
+// Africa/Lagos`) or ?tz=, else UTC.
 export default (req: NextApiRequest, res: NextApiResponse) => {
-  const timezone = req.body?.text || req.query.tz || Time.DEFAULT_TIMEZONE
+  const asked =
+    (typeof req.body?.text === 'string' && req.body.text.trim()) ||
+    (req.query.tz as string) ||
+    ''
   const lng = SUPPORTED_LOCALES.includes(req.query.lng as string)
     ? (req.query.lng as string)
     : 'pcm'
-  const time = Time.validOrNull(timezone)
-  const reasons = getLocalizedReasons(lng)
   const messages = getMessages(lng)
+
+  // Like the page: an unknown timezone still gets an answer, for UTC, with
+  // a note saying so instead of quietly answering for somewhere else.
+  const known = !asked || Time.zoneExists(asked)
+  const timezone = known && asked ? asked : Time.DEFAULT_TIMEZONE
+  const time = new Time(timezone)
+  const note = known
+    ? ''
+    : messages['tz_unknown']
+        // Functions, so a "$" in what was typed is kept as typed.
+        .replace('{tz}', () => asked.slice(0, 64))
+        .replace('{city}', () => timezone)
+
+  const reasons = getLocalizedReasons(lng)
   const holiday = holidayFor(time, lng)
   const base = getBaseUrl(req)
-  const thumb_url = `${base}/api/og?lng=${lng}`
+  const thumb_url = `${base}/api/og?${new URLSearchParams({ lng, tz: timezone })}`
 
   res.status(200).json({
-    response_type: time ? 'in_channel' : 'ephemeral',
+    // The note is for whoever typed the command, so only they see it.
+    response_type: known ? 'in_channel' : 'ephemeral',
     attachments: [
       {
-        text: time
-          ? getRandom(dayHelper(time, reasons, holiday))
-          : `Invalid time zone: '${timezone}'`,
+        text:
+          (note ? `${note}\n` : '') +
+          getRandom(dayHelper(time, reasons, holiday)),
         color: makeIDeployColorTheme(time, holiday),
         thumb_url,
         footer_icon: makeIDeployFavIcon(time, base, holiday),
         footer:
           messages['tagline'] +
-          (time ? ` | ${timezone}` : '') +
+          ` | ${timezone}` +
           (holiday ? ` | ${holiday.name}` : '')
       }
     ]

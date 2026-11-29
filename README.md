@@ -128,7 +128,9 @@ We get API wey you fit use for your CI or just for fun at [api-endpoint].
 
 You fit add some optional parameters wey go customize API response:
 
-- `tz`: Timezone wey you want use. Put correct timezone string, like `Africa/Lagos` or `America/Chicago`. Default na `UTC`.
+- `tz`: Timezone wey you want use. Put correct timezone string, like `Africa/Lagos` or `America/Chicago`. If you no put am, the API use the timezone wey your IP show (same as the site), and `UTC` if e no fit tell. If `tz` no be real timezone, you go get error 400.
+
+- `r`: The key of one reason (the `reason` wey the API return, or the `r` for Share link). If e fit today rule, you go get that same reason back; otherwise na random one.
 
 - `date`: Date wey you want check. Default na today. Put correct date string for this format `YYYY-MM-DD`, like `2024-11-18`.
 
@@ -136,7 +138,7 @@ You fit add some optional parameters wey go customize API response:
 
 ### Examples
 
-Get the default API response using the current date and time in the UTC timezone:
+Get the default API response using the current date and time in your own timezone (from your IP; `UTC` if e no fit tell):
 
 ```url
 https://makeideploy.today/api
@@ -151,7 +153,7 @@ https://makeideploy.today/api?tz=Africa/Lagos
 Get the API response for a specific date (e.g., 2024-11-18) in the UTC timezone:
 
 ```url
-https://makeideploy.today/api?date=2024-11-18
+https://makeideploy.today/api?tz=UTC&date=2024-11-18
 ```
 
 Get the API response for a specific date (e.g., 2024-11-18) in a specific timezone (e.g., America/Chicago):
@@ -196,29 +198,39 @@ https://makeideploy.today/api/og?tz=America/New_York&lng=pcm&at=1795701600000&r=
 
 The API go give you JSON object wey get these keys:
 
-- `timezone`: Timezone wey you give for the request.
+- `timezone`: Timezone wey the answer follow.
+- `timezoneSource`: Where the timezone come from: `query` (your `tz`), `ip` (your IP) or `default` (`UTC`).
 - `date`: Date wey you provide for ISO format (YYYY-MM-DDTHH:mm:ss.sssZ).
 - `lng`: Language/locale wey dey active.
 - `tagline`: App tagline for that locale.
 - `makeideploy`: Boolean value wey go show if you suppose deploy today.
+- `verdict`: The answer as word for that language (`Yes`/`No`, `Ndiyo`/`Hapana`, ...).
 - `holiday`: Today holiday for the timezone country, as `{ "name", "dayOff", "country" }`, or `null`. `dayOff: true` means public holiday (so `makeideploy` na `false`).
 - `color`: Hex color wey match current deploy status.
 - `message`: String/Message wey explain why you go or no go deploy.
+- `reason`: The key of that message. Send am back as `r` to get the same one.
 
 Example response:
 
 ```json
 {
-  "timezone": "UTC",
-  "date": "2024-11-18T00:00:00.000Z",
+  "timezone": "Africa/Lagos",
+  "timezoneSource": "query",
+  "date": "2026-11-28T00:00:00.000Z",
   "lng": "pcm",
   "tagline": "Make I Deploy Today?",
   "makeideploy": false,
+  "verdict": "No",
   "holiday": null,
   "color": "#b4221b",
-  "message": "Today na Monday, you suppose don deploy!"
+  "message": "How about Monday?",
+  "reason": "reason_weekend_1"
 }
 ```
+
+### Slack
+
+`/api/slack` answer Slack slash command. Put the timezone after the command (`/makeideploy Africa/Lagos`), or `?tz=` for the URL; Slack dey call from their own servers, so e no fit guess your timezone and the default na `UTC`. If the timezone no correct, only you go see the answer, for `UTC`, with note wey talk say e no know that timezone.
 
 ## Credits
 

@@ -64,8 +64,10 @@ const Footer = (props: IFooter) => {
     setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
   }
 
+  // Its own landmark, a sibling of the page's <main>: the settings and
+  // developer links are about the page, not part of the answer.
   return (
-    <>
+    <footer className="meta">
       {/* Page settings: what changes the answer or how it reads. */}
       <ul className="footer-list footer-settings" suppressHydrationWarning>
         <li>
@@ -80,24 +82,25 @@ const Footer = (props: IFooter) => {
           />
         </li>
         <li suppressHydrationWarning>
-          <span className="footer-label">{t('dark_label')}:</span>{' '}
+          <span className="footer-label" id="theme-label">
+            {t('dark_label')}:
+          </span>{' '}
+          {/* The button shows the current theme. Both words are in the page
+              and CSS shows the one for body.dark, which the pre-paint script
+              in _document sets, so it's right from the first paint instead
+              of saying "Light" until React loads. Its name is the label plus
+              the visible word ("How e go look: Dark"); the title says what a
+              press does. */}
           <button
             type="button"
             className="theme-btn"
+            id="theme-btn"
             onClick={toggleTheme}
-            // The word on the button is the current theme, so the name says
-            // "Theme: Dark" rather than also toggling aria-pressed (which
-            // read as "Dark, pressed"). The title says what a press does.
-            aria-label={`${t('dark_label')}: ${
-              isMounted && theme === 'dark' ? t('dark') : t('light')
-            }`}
+            aria-labelledby="theme-label theme-btn"
             title={t('toggle_theme')}
           >
-            {isMounted
-              ? theme === 'dark'
-                ? t('dark')
-                : t('light')
-              : t('light')}
+            <span className="theme-word theme-word-light">{t('light')}</span>
+            <span className="theme-word theme-word-dark">{t('dark')}</span>
           </button>
         </li>
         <li suppressHydrationWarning>
@@ -177,7 +180,7 @@ const Footer = (props: IFooter) => {
         </ul>
       </details>
       {showChromeModal && <ChromeModal onClose={closeChromeModal} />}
-    </>
+    </footer>
   )
 }
 

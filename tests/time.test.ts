@@ -1,4 +1,4 @@
-import Time from '../helpers/time'
+import Time, { resolveTimezone } from '../helpers/time'
 
 describe('Time Class', () => {
   test('should correctly identify timezone existence', () => {
@@ -86,5 +86,36 @@ describe('Time Class', () => {
       expect(time.naChristmas()).toBeTruthy()
       expect(time.naChristmasEve()).toBeFalsy()
     })
+  })
+})
+
+describe('resolveTimezone', () => {
+  it('a ?tz= link wins over the visitor zone', () => {
+    expect(resolveTimezone('Asia/Tokyo', 'Africa/Lagos')).toEqual({
+      timezone: 'Asia/Tokyo',
+      tzSource: 'query',
+      unknownTz: null
+    })
+  })
+
+  it('without ?tz= the visitor zone from the host is used', () => {
+    expect(resolveTimezone(undefined, 'Africa/Lagos')).toEqual({
+      timezone: 'Africa/Lagos',
+      tzSource: 'ip',
+      unknownTz: null
+    })
+  })
+
+  it('falls back to UTC for the page to replace, and names an unknown zone', () => {
+    expect(resolveTimezone('Mars/Base', undefined)).toEqual({
+      timezone: 'UTC',
+      tzSource: 'default',
+      unknownTz: 'Mars/Base'
+    })
+    expect(resolveTimezone('Mars/Base', 'Africa/Nairobi').tzSource).toBe('ip')
+    expect(resolveTimezone(undefined, 'Not/AZone').tzSource).toBe('default')
+    expect(resolveTimezone('x'.repeat(200), undefined).unknownTz).toHaveLength(
+      64
+    )
   })
 })

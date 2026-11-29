@@ -137,7 +137,8 @@ function App({ Component, pageProps }: AppProps) {
       const raw = messages[key] || (pcmMessages as Messages)[key] || key
       if (!vars) return raw
       return Object.keys(vars).reduce(
-        (s, k) => s.replace(new RegExp(`{${k}}`, 'g'), vars[k]),
+        // A function, so a "$" in a value (a typed ?tz=) stays literal.
+        (s, k) => s.replace(new RegExp(`{${k}}`, 'g'), () => vars[k]),
         raw
       )
     },

@@ -35,7 +35,9 @@ The website remembers two preferences so they persist between visits:
 
 Neither identifies you or tracks you. You can clear them by clearing your browser's site data.
 
-Public holidays and weekends are worked out from the timezone you select; no location data is used.
+The page answers for your own timezone. Our host, Vercel, tells the page which timezone your connection appears to be in, worked out from your IP address; where it can't, your browser's timezone setting is used. Only the timezone name (such as `Africa/Lagos`) is used, to pick the answer, public holidays and weekend. It is not stored or logged by this site. A `?tz=` in the link always takes precedence.
+
+The **Share** button's link carries the timezone shown, so whoever opens it sees the same place's answer.
 
 The **Share** button uses your device's own share menu, or copies a link to your clipboard. Nothing about what you share, or where, is sent to us.
 

@@ -10,12 +10,12 @@ import {
   STAGE_COLORS,
   Holiday
 } from '../helpers/constants'
-import Time from '../helpers/time'
+import Time, { resolveTimezone, TzSource } from '../helpers/time'
 import Widget from '../component/widget'
 import Footer from '../component/footer'
 import { I18nContext } from './_app'
 import Router from 'next/router'
-import { pickReasonKey } from '../helpers/reasons'
+import { pickReasonKey, RULE_REASON_KEYS } from '../helpers/reasons'
 import {
   DEFAULT_LOCALE,
   getMessages,
@@ -30,6 +30,11 @@ type PageHoliday = Omit<Holiday, 'name'> & { names: Record<string, string> }
 
 interface IPage {
   tz: string
+  // Where tz came from; 'default' means the server couldn't tell (see
+  // resolveTimezone), so the page adopts the browser's zone after load.
+  tzSource: TzSource
+  // A ?tz= that isn't a timezone, to say so instead of quietly replacing it.
+  unknownTz: string | null
   now: { timezone: string; customDate: string }
   initialReasonKey: string
   origin: string
@@ -40,6 +45,8 @@ interface IPage {
 
 const Page: React.FC<IPage> = ({
   tz,
+  tzSource,
+  unknownTz,
   now: initialNow,
   initialReasonKey,
   origin,
@@ -54,21 +61,48 @@ const Page: React.FC<IPage> = ({
   // on screen after load, and a language switch translates the same reason.
   const [reasonKey, setReasonKey] = useState<string>(initialReasonKey)
 
-  const changeTimezone = (newTimezone: string) => {
+  // Stays up through the automatic switch below, and goes once the visitor
+  // picks a zone themselves.
+  const [unknownZone, setUnknownZone] = useState<string | null>(unknownTz)
+
+  const changeTimezone = (
+    newTimezone: string,
+    { automatic = false }: { automatic?: boolean } = {}
+  ) => {
     if (!Time.zoneExists(newTimezone)) {
       return
     }
+    if (!automatic) setUnknownZone(null)
 
     let newUrl = new URL(window.location.toString())
     newUrl.searchParams.set('tz', newTimezone)
     // A shared moment belongs to the timezone it was shared from.
     newUrl.searchParams.delete('at')
     newUrl.searchParams.delete('r')
-    Router.push(newUrl.pathname + newUrl.search)
+    // The automatic switch replaces the history entry, so Back doesn't
+    // return to a UTC answer the visitor never asked for.
+    if (automatic) {
+      Router.replace(newUrl.pathname + newUrl.search)
+    } else {
+      Router.push(newUrl.pathname + newUrl.search)
+    }
 
     setTimezone(newTimezone)
     setNow(new Time(newTimezone))
   }
+
+  // No ?tz= and no zone from the host: answer for the browser's own zone.
+  React.useEffect(() => {
+    if (tzSource !== 'default') return
+    try {
+      const own = Intl.DateTimeFormat().resolvedOptions().timeZone
+      // Browser-only, so it can't happen before the first render.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (own && own !== tz) changeTimezone(own, { automatic: true })
+    } catch (e) {}
+    // Once, on the first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const { t, locale } = React.useContext(I18nContext)
 
@@ -123,6 +157,22 @@ const Page: React.FC<IPage> = ({
         <meta key="og:title" property="og:title" content={t('title')} />
         <meta key="twitter:title" name="twitter:title" content={t('title')} />
         <meta key="itemprop-name" itemProp="name" content={t('title')} />
+        <meta key="description" name="description" content={t('description')} />
+        <meta
+          key="og:description"
+          property="og:description"
+          content={t('description')}
+        />
+        <meta
+          key="twitter:description"
+          name="twitter:description"
+          content={t('description')}
+        />
+        <meta
+          key="itemprop-description"
+          itemProp="description"
+          content={t('description')}
+        />
         <link
           rel="icon"
           type="image/png"
@@ -159,12 +209,11 @@ const Page: React.FC<IPage> = ({
           rule={rule}
           holiday={holiday}
           timezone={timezone}
+          unknownZone={unknownZone}
           onUseTimezone={changeTimezone}
           onNewReason={pickNewReason}
         />
-        <footer className="meta">
-          <Footer timezone={timezone} changeTimezone={changeTimezone} />
-        </footer>
+        <Footer timezone={timezone} changeTimezone={changeTimezone} />
       </div>
     </>
   )
@@ -183,13 +232,12 @@ const sharedFrom = (query: Record<string, string | string[] | undefined>) => {
 }
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  let timezone = Array.isArray(context.query.tz)
-    ? (context.query.tz[0] ?? Time.DEFAULT_TIMEZONE)
-    : context.query.tz || Time.DEFAULT_TIMEZONE
-
-  if (!Time.zoneExists(timezone)) {
-    timezone = Time.DEFAULT_TIMEZONE
-  }
+  const one = (v: string | string[] | undefined) =>
+    Array.isArray(v) ? v[0] : v
+  const { timezone, tzSource, unknownTz } = resolveTimezone(
+    one(context.query.tz),
+    one(context.req.headers['x-vercel-ip-timezone'])
+  )
 
   const time = Time.validOrNull(timezone)
 
@@ -199,7 +247,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     query: context.query,
     cookies: context.req.cookies
   })
-  context.res.setHeader('Vary', 'Cookie')
+  context.res.setHeader('Vary', 'Cookie, X-Vercel-IP-Timezone')
 
   const today = holidayFor(time, locale)
   const holiday: PageHoliday | null = today
@@ -212,15 +260,26 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       }
     : null
 
+  // A Share link opens on the reason the sharer saw, so the page matches its
+  // preview, as long as that reason still fits today's rule.
+  const shared = sharedFrom(context.query)
+  const rule = time ? dayRule(time, today) : 'deploy'
+  const initialReasonKey =
+    shared && RULE_REASON_KEYS[rule].includes(shared.r)
+      ? shared.r
+      : pickReasonKey(rule)
+
   return {
     props: {
       locale,
       messages: locale === DEFAULT_LOCALE ? null : getMessages(locale),
       tz: timezone,
+      tzSource,
+      unknownTz,
       now: time ? time.toObject() : null,
       holiday,
-      shared: sharedFrom(context.query),
-      initialReasonKey: pickReasonKey(time ? dayRule(time, today) : 'deploy'),
+      shared,
+      initialReasonKey,
       // Resolved from the request, so it is right on any port or domain.
       origin: getBaseUrl(context.req)
     }

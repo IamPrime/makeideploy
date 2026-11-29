@@ -191,8 +191,18 @@ a:active {
    dictionary, so word-break in .reason is only a last resort for genuinely
    long words. The floor is capped at 13vw too: with a large browser text
    size, 4rem alone outgrew the screen and split "MONDAY" mid-word. */
+/* --fit is the size at which the reason's longest word (--longest, counted
+   in the widget) fills the line: the width left inside the padding, over
+   about 0.74em per heavy capital. Every size below is capped by it, so a
+   long isiZulu or Kiswahili word shrinks to fit instead of splitting. The
+   2.4rem floor keeps the type a display line; past it, overflow-wrap
+   breaks the rare word that's longer still. */
 #text {
-  font: 900 clamp(min(4rem, 13vw), 13vw, 6rem)/1.05 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  --fit: max(
+    2.4rem,
+    calc((100vw - 2 * var(--reason-pad)) / (var(--longest, 1) * 0.74))
+  );
+  font: 900 min(clamp(min(4rem, 13vw), 13vw, 6rem), var(--fit))/1.05 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
   color: var(--text);
   text-transform: uppercase;
@@ -239,6 +249,25 @@ a:active {
   color: var(--muted);
 }
 
+/* A ?tz= the page didn't know: its own line above the rule and the zone. */
+.tz-unknown {
+  flex-basis: 100%;
+  color: var(--text);
+}
+
+/* Phones wrap the why-line, and a "·" would dangle at the end or start of a
+   line. Drop the dots there and let a wider gap separate the parts, as the
+   footer does. The zone stays bold and underlined between the two quieter
+   notes, so the parts still read apart. */
+@media screen and (max-width: 640px) {
+  .reason-why .why-sep {
+    display: none;
+  }
+  .reason-why {
+    column-gap: 1.4rem;
+  }
+}
+
 .tz-link {
   font: inherit;
   font-weight: 600;
@@ -278,7 +307,7 @@ a:active {
 
 /* Small, short phones (iPhone SE class): a long reason plus the why-line
    can push the footer out of view, so tighten the vertical rhythm. */
-@media (max-width: 400px) and (max-height: 700px) {
+@media (max-width: 420px) and (max-height: 700px) {
   .tagline {
     padding: 0;
   }
@@ -286,7 +315,7 @@ a:active {
     margin-bottom: 1.2rem;
   }
   #text {
-    font-size: clamp(3.2rem, 11vw, 4.4rem);
+    font-size: min(clamp(3.2rem, 11vw, 4.4rem), var(--fit));
   }
   .reason-why {
     margin-top: 1.2rem;
@@ -367,6 +396,22 @@ a:active {
   transform: none;
 }
 
+/* Copying failed: the bubble holds a link to post instead, so it takes
+   taps and may wrap on a narrow phone. */
+.share-toast.is-failed {
+  pointer-events: auto;
+  white-space: normal;
+  max-width: min(32rem, calc(100vw - 9rem));
+  text-align: start;
+}
+
+.share-toast a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .share-fab,
   .share-toast {
@@ -374,11 +419,28 @@ a:active {
   }
 }
 
-/* On narrow screens the footer spans the full width, so leave a band
-   below it for the button instead of letting the two overlap. */
+/* On narrow screens the settings span the full width, so they must stay
+   above the share button. The short, centred "For dem developers" line
+   shares the button's row instead of leaving an empty band below the
+   footer, which pushed the language box past the bottom of a phone screen.
+   Opened, the developer links are wide, so they get the band back. */
 @media screen and (max-width: 640px) {
   .meta {
+    padding-bottom: max(1.6rem, env(safe-area-inset-bottom));
+  }
+  .meta:has(.footer-dev[open]) {
     padding-bottom: calc(48px + max(1.6rem, env(safe-area-inset-bottom)) + 0.8rem);
+  }
+  .footer-dev {
+    margin-bottom: 0;
+  }
+  .meta .footer-dev summary {
+    min-height: 48px;
+    max-width: calc(100% - 2 * (48px + 2.4rem));
+    box-sizing: border-box;
+  }
+  ul.footer-list.footer-settings {
+    margin-bottom: 0.8rem;
   }
 }
 
@@ -419,6 +481,15 @@ a:active {
 
 /* The theme control reads as a link-like word ("Light"/"Dark") matching the
    footer's other actions. */
+/* The theme button's word follows body.dark (see footer.tsx). */
+.theme-word-dark,
+body.dark .theme-word-light {
+  display: none;
+}
+body.dark .theme-word-dark {
+  display: inline;
+}
+
 .theme-btn {
   border: 0;
   background: transparent;
@@ -521,15 +592,39 @@ ul.footer-list .link-as-button {
   cursor: pointer;
 }
 
+/* The select is as wide as the zone it shows ("Argentina / Buenos Aires"
+   reads in full), up to a cap that keeps the footer row together. */
+/* The select sits beside its label, so it takes whatever width the label
+   leaves in the row and never pushes past the screen edge. */
+ul.footer-list li {
+  max-width: 100%;
+  min-width: 0;
+}
+ul.footer-list li > .footer-label {
+  white-space: nowrap;
+}
 ul.footer-list select {
-  max-width: 110px;
+  field-sizing: content;
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: min(34ch, 100%);
+  text-overflow: ellipsis;
 }
 
-/* Language names are short and must stay whole. */
+/* Browsers treat a clicked select as keyboard focus, so the page-wide ring
+   drew a band around the timezone and language boxes on every click. These
+   show focus on their own edge instead: the border turns full ink and
+   thickens, which still marks keyboard focus clearly. */
+ul.footer-list select:focus-visible {
+  outline: none;
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+/* Language names are short: no 34ch cap, but still never past the row. */
 ul.footer-list select.language-select {
-  max-width: none;
+  max-width: 100%;
 }
-
 
 @media (min-width: 800px) {
   .tagline {
@@ -540,7 +635,7 @@ ul.footer-list select.language-select {
     font-size: 2rem;
   }
   #text {
-    font: 900 min(9rem, 13vw)/0.95 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    font: 900 min(9rem, 13vw, var(--fit))/0.95 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
       Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
   }
 }
@@ -551,9 +646,6 @@ ul.footer-list select.language-select {
   }
   #reload {
     font-size: 1.3rem;
-  }
-  ul.footer-list select {
-    max-width: 160px;
   }
 }
 
@@ -573,7 +665,7 @@ ul.footer-list select.language-select {
     margin-bottom: 1.2rem;
   }
   #text {
-    font-size: clamp(3.2rem, 11vh, 5.6rem);
+    font-size: min(clamp(3.2rem, 11vh, 5.6rem), var(--fit));
     line-height: 1.05;
   }
   .actions {
@@ -629,6 +721,9 @@ ul.footer-list select.language-select {
    ends. Drop them and let spacing separate the groups instead. */
 @media screen and (max-width: 640px) {
   ul.footer-list {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
     column-gap: 1.25rem;
     row-gap: 0.75rem;
     padding: 0 1rem;
@@ -682,7 +777,9 @@ body:has(.stage-no) {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: rgba(0, 0, 0, 0.55);
+  /* A deep shade of the stage colour rather than plain black, which
+     turned the red page a muddy brown behind the dialog. */
+  background: color-mix(in srgb, var(--stage, #000) 35%, rgb(0 0 0 / 0.62));
 }
 
 .modal {
@@ -819,14 +916,22 @@ body:has(.stage-no) {
   white-space: pre-line;
   -webkit-text-wrap: balance;
   text-wrap: balance;
-  word-break: break-word;
-  padding: 0 6rem;
+  overflow-wrap: break-word;
+  --reason-pad: 6rem;
+  padding: 0 var(--reason-pad);
 }
 
 @media screen and (max-width: 400px) {
   .reason {
-    padding: 0 min(2rem, 5vw);
+    --reason-pad: min(2rem, 5vw);
   }
+}
+
+/* Colour emoji in a reason: a step under the heavy capitals and on their
+   baseline, so they sit in the line instead of on top of it. */
+.reason-emoji {
+  font-size: 0.78em;
+  vertical-align: 0.06em;
 }
 
 /* Script-aware type. <html lang> follows the active language (see _app).

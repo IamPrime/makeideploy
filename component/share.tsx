@@ -19,13 +19,20 @@ interface IShare {
 // same name on hover.
 const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
   const { t, locale } = React.useContext(I18nContext)
-  const [copied, setCopied] = React.useState(false)
+  // What the bubble says: the link was copied, or copying failed and here's
+  // a post to share instead (kept up longer, since it holds a link to tap).
+  const [status, setStatus] = React.useState<
+    { kind: 'copied' } | { kind: 'failed'; postUrl: string } | null
+  >(null)
 
   React.useEffect(() => {
-    if (!copied) return
-    const timer = window.setTimeout(() => setCopied(false), 2500)
+    if (!status) return
+    const timer = window.setTimeout(
+      () => setStatus(null),
+      status.kind === 'failed' ? 8000 : 2500
+    )
     return () => window.clearTimeout(timer)
-  }, [copied])
+  }, [status])
 
   const onShare = async () => {
     // `at` and `r` freeze the preview image on this moment and this reason;
@@ -48,17 +55,16 @@ const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
 
     try {
       await navigator.clipboard.writeText(`${text} ${url}`)
-      setCopied(true)
+      setStatus({ kind: 'copied' })
     } catch (error) {
-      // No clipboard access (insecure context, permissions): open a
-      // prefilled post instead so sharing still works.
-      window.open(
-        `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+      // No clipboard access (insecure context, permissions): say so, and
+      // offer a prefilled post so sharing still works.
+      setStatus({
+        kind: 'failed',
+        postUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(
           text
-        )}&url=${encodeURIComponent(url)}`,
-        '_blank',
-        'noopener,noreferrer'
-      )
+        )}&url=${encodeURIComponent(url)}`
+      })
     }
   }
 
@@ -68,10 +74,22 @@ const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
     <div className="share-dock">
       {/* Always rendered so screen readers announce the change. */}
       <span
-        className={copied ? 'share-toast is-visible' : 'share-toast'}
+        className={
+          status
+            ? `share-toast is-visible${status.kind === 'failed' ? ' is-failed' : ''}`
+            : 'share-toast'
+        }
         role="status"
       >
-        {copied ? t('share_copied') : ''}
+        {status?.kind === 'copied' && t('share_copied')}
+        {status?.kind === 'failed' && (
+          <>
+            {t('share_failed')}{' '}
+            <a href={status.postUrl} target="_blank" rel="noopener noreferrer">
+              {t('share_post')}
+            </a>
+          </>
+        )}
       </span>
       <button
         type="button"
