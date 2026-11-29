@@ -4,6 +4,14 @@ All notable changes to makeideploy.today. From 2.4.0 on, new entries are
 written by the release workflow from the commit messages (see
 [Releases](README.md#releases)).
 
+## [2.4.1](https://github.com/IamPrime/makeideploy/compare/v2.4.0...v2.4.1) (2026-11-29)
+
+
+### Docs
+
+* restore the demo video removed by the previous commit ([713766d](https://github.com/IamPrime/makeideploy/commit/713766d891194402d0dbfbb87ee6537c459aec07))
+* show the FOSSA badges and fix the README's reference links ([d5c2520](https://github.com/IamPrime/makeideploy/commit/d5c2520048da0a4a063aa0104448549acc23569a))
+
 ## [2.4.0](https://github.com/IamPrime/makeideploy/releases/tag/v2.4.0) (2026-11-28)
 
 ### Features
