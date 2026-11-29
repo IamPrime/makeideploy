@@ -4,6 +4,14 @@ All notable changes to makeideploy.today. From 2.4.0 on, new entries are
 written by the release workflow from the commit messages (see
 [Releases](README.md#releases)).
 
+## [2.5.0](https://github.com/IamPrime/makeideploy/compare/v2.4.0...v2.5.0) (2026-11-29)
+
+
+### Features
+
+* answer for the visitor's own timezone, in better Pidgin, on every screen ([5bbaf74](https://github.com/IamPrime/makeideploy/commit/5bbaf74f3d453f327c92ed79508581b61329d83a))
+* **extension:** your own timezone, the site's verdict and proper Pidgin ([8b5a912](https://github.com/IamPrime/makeideploy/commit/8b5a9124f3163ebaff75ca6d955b324771c74a09))
+
 ## [2.4.0](https://github.com/IamPrime/makeideploy/releases/tag/v2.4.0) (2026-11-28)
 
 ### Features
