@@ -10,7 +10,7 @@
         { "type": "feat", "section": "Features" },
         { "type": "fix", "section": "Fixes" },
         { "type": "perf", "section": "Performance" },
-        { "type": "docs", "section": "Docs" },
+        { "type": "docs", "section": "Docs", "hidden": true },
         { "type": "chore", "section": "Chores", "hidden": true },
         { "type": "test", "section": "Tests", "hidden": true }
       ]
