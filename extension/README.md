@@ -42,10 +42,10 @@ extension/
 ## How It Works
 
 1. User clicks the extension icon in the Chrome toolbar
-2. A popup window opens showing "checking vibes..."
-3. Extension calls the public API: `https://makeideploy.today/api?tz=UTC`
-4. Result is displayed with a YES/NO decision and a witty reason
-5. Users can optionally change timezone and refresh
+2. A popup window opens showing "I dey check…" (in the chosen language)
+3. Extension calls the public API for your own timezone (your browser's, until you pick another): `https://makeideploy.today/api?tz=Africa/Lagos&lng=pcm`
+4. Result is displayed with the YES/NO verdict in your language (with a drawn ✓ or ✕, so it never relies on colour) and a witty reason, sized so long words fit
+5. Users can optionally change timezone and language; both are remembered
 
 ## Customization
 
@@ -127,7 +127,7 @@ GET https://makeideploy.today/api?tz={timezone}
 ```
 
 **Parameters:**
-- `tz` (optional) - IANA timezone string (default: UTC)
+- `tz` (optional) - IANA timezone string (default: the caller IP timezone, else UTC; the extension always sends one)
 - `lng` (optional) - Language code: pcm, sw, yo, ig, ha, zu, am
 - `date` (optional) - Date in YYYY-MM-DD format
 

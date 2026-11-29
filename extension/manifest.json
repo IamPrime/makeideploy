@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Make I Deploy Today?",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Quick decision helper - Make I deploy today? Get instant Pidgin wisdom!",
   "permissions": ["activeTab"],
   "action": {
