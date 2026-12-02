@@ -53,7 +53,10 @@ const Page: React.FC<IPage> = ({
   holiday: serverHoliday,
   shared
 }) => {
-  const [timezone, setTimezone] = useState<string>(tz)
+  // The zone just picked, so the select shows it while the server works out
+  // the answer. Everything else follows tz and changes together when it lands.
+  const [pickedTz, setPickedTz] = useState<string | null>(null)
+  const [answeredTz, setAnsweredTz] = useState<string>(tz)
   const [now, setNow] = useState<any>(
     new Time(initialNow.timezone, initialNow.customDate)
   )
@@ -64,6 +67,15 @@ const Page: React.FC<IPage> = ({
   // Stays up through the automatic switch below, and goes once the visitor
   // picks a zone themselves.
   const [unknownZone, setUnknownZone] = useState<string | null>(unknownTz)
+
+  // A new zone's answer arrived (a pick, or Back/Forward). Set during render,
+  // not in an effect, so the old reason never paints beside the new answer.
+  if (answeredTz !== tz) {
+    setAnsweredTz(tz)
+    setPickedTz(null)
+    setNow(new Time(tz))
+    setReasonKey(initialReasonKey)
+  }
 
   const changeTimezone = (
     newTimezone: string,
@@ -87,8 +99,7 @@ const Page: React.FC<IPage> = ({
       Router.push(newUrl.pathname + newUrl.search)
     }
 
-    setTimezone(newTimezone)
-    setNow(new Time(newTimezone))
+    setPickedTz(newTimezone)
   }
 
   // No ?tz= and no zone from the host: answer for the browser's own zone.
@@ -106,18 +117,14 @@ const Page: React.FC<IPage> = ({
 
   const { t, locale } = React.useContext(I18nContext)
 
-  // The server works out holidays for the timezone it was asked about. Right
-  // after a timezone change the page is ahead of the server, so ignore the
-  // old zone's holiday until the new one arrives.
-  const holiday: Holiday | null =
-    serverHoliday && tz === timezone
-      ? {
-          name:
-            serverHoliday.names[locale] || serverHoliday.names[DEFAULT_LOCALE],
-          dayOff: serverHoliday.dayOff,
-          country: serverHoliday.country
-        }
-      : null
+  const holiday: Holiday | null = serverHoliday
+    ? {
+        name:
+          serverHoliday.names[locale] || serverHoliday.names[DEFAULT_LOCALE],
+        dayOff: serverHoliday.dayOff,
+        country: serverHoliday.country
+      }
+    : null
   const dayOff = !!holiday?.dayOff
 
   const rule = dayRule(now, holiday)
@@ -128,17 +135,6 @@ const Page: React.FC<IPage> = ({
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [now, dayOff])
-
-  // A new timezone can change the rule, so pick a fitting reason then.
-  // Skip the first run: the server's reason is already right.
-  const isFirstTime = React.useRef(true)
-  React.useEffect(() => {
-    if (isFirstTime.current) {
-      isFirstTime.current = false
-      return
-    }
-    pickNewReason()
-  }, [now, pickNewReason])
 
   const deploy = makeIDeploy(now, undefined, holiday)
 
@@ -208,12 +204,12 @@ const Page: React.FC<IPage> = ({
           deploy={deploy}
           rule={rule}
           holiday={holiday}
-          timezone={timezone}
+          timezone={tz}
           unknownZone={unknownZone}
           onUseTimezone={changeTimezone}
           onNewReason={pickNewReason}
         />
-        <Footer timezone={timezone} changeTimezone={changeTimezone} />
+        <Footer timezone={pickedTz ?? tz} changeTimezone={changeTimezone} />
       </div>
     </>
   )
