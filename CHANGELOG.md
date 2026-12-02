@@ -4,6 +4,13 @@ All notable changes to makeideploy.today. From 2.4.0 on, new entries are
 written by the release workflow from the commit messages (see
 [Releases](README.md#releases)).
 
+## [2.5.1](https://github.com/IamPrime/makeideploy/compare/v2.5.0...v2.5.1) (2026-12-02)
+
+
+### Fixes
+
+* change the city, verdict and reason together when the timezone changes ([f05f3fc](https://github.com/IamPrime/makeideploy/commit/f05f3fc7a18c1c4002de3e5548ef86599387e789))
+
 ## [2.5.0](https://github.com/IamPrime/makeideploy/compare/v2.4.0...v2.5.0) (2026-11-29)
 
 
