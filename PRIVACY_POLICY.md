@@ -2,26 +2,29 @@
 
 ## Overview
 
-Make I Deploy Today? is committed to protecting your privacy. This Privacy Policy explains our data practices for the Chrome extension, mobile app, and web application at makeideploy.today.
+Make I Deploy Today? is committed to protecting your privacy. This Privacy Policy explains our data practices for the browser extension (Chrome and Edge), mobile app, and web application at makeideploy.today.
 
 ## Data Collection
 
 ### What We Collect
 
-**Make I Deploy Today? collects NO personal user data.**
+Make I Deploy Today? has no accounts and does not ask who you are. To answer you, it uses:
 
-Both the Chrome extension and web application only make requests to our public API endpoint (`https://makeideploy.today/api`) with the following optional parameters:
+- **Your timezone** (e.g., "Africa/Lagos"), which shows roughly which region you are in. The browser extension sends it automatically: your browser's timezone, until you pick another. How the website gets it is explained below.
+- **Your language choice** (e.g., "pcm", "sw").
+- **Your IP address**, which our host, Vercel, receives as with any web request.
+- **Other API parameters**, such as `date`, only if you send them to the API yourself.
 
-- `tz` - Timezone string (e.g., "Africa/Lagos")
-- `lng` - Language preference (e.g., "pcm", "sw")
-- `date` - Date string in YYYY-MM-DD format (optional)
+The website, but not the browser extension, also uses [Vercel Analytics](https://vercel.com/docs/analytics/privacy-policy) to count visits. For each visit it records the page address, the site you came from, your approximate location (country, region and city), and your device and browser type. It uses no third-party cookies.
+
+The browser extension does not read or change the web pages you visit.
 
 ### What We Do NOT Collect
 
-Make I Deploy Today? does **not** collect, store, or transmit:
+Make I Deploy Today? does **not** ask for or collect:
 - ✓ Personal identification information (name, email, address, etc.)
-- ✓ Browsing history
-- ✓ Location data
+- ✓ Your browsing history on other sites
+- ✓ Precise location, such as GPS
 - ✓ Authentication credentials
 - ✓ Health or financial information
 - ✓ Tracking or advertising cookies
@@ -33,7 +36,9 @@ The website remembers two preferences so they persist between visits:
 - `lng` cookie - the language you picked, only once you pick one. It is sent with your page requests so the page arrives in your language, and is used for nothing else. Without it the page is in Nigerian Pidgin.
 - `theme` in local storage - light or dark, only once you change it yourself. It never leaves your device.
 
-Neither identifies you or tracks you. You can clear them by clearing your browser's site data.
+The browser extension remembers your timezone and language in its own local storage, only once you change them. Each is sent with the extension's requests, as described above.
+
+None of these identifies you or tracks you. You can clear them by clearing your browser's site data, or by removing the extension.
 
 The page answers for your own timezone. Our host, Vercel, tells the page which timezone your connection appears to be in, worked out from your IP address; where it can't, your browser's timezone setting is used. Only the timezone name (such as `Africa/Lagos`) is used, to pick the answer, public holidays and weekend. It is not stored or logged by this site. A `?tz=` in the link always takes precedence.
 
@@ -43,27 +48,27 @@ The **Share** button uses your device's own share menu, or copies a link to your
 
 ## How Your Data Is Used
 
-The parameters you send to the API are used solely to:
+Your timezone, language and any API parameters are used solely to:
 1. Determine the correct timezone for deployment decision logic
 2. Return deployment advice in your preferred language
 3. Calculate the decision based on the date you specify
 
-**API requests are stateless.** We do not store, log, or retain the parameters you send.
+**API requests are stateless.** Our code does not store or log the parameters you send. Vercel may keep its own request logs; see [Vercel's privacy policy](https://vercel.com/legal/privacy-policy).
 
 ## External Services
 
 ### API Calls
 
-Both the Chrome extension and web application make requests to:
+The browser extension makes requests to:
 - **Endpoint:** `https://makeideploy.today/api`
 - **Purpose:** Fetch deployment decision and advice
-- **Data Sent:** Only the parameters you explicitly enter (timezone, language)
+- **Data Sent:** Timezone and language. The browser extension starts with your browser's timezone until you pick another.
 
 ## Data Sharing & Third Parties
 
 We **do not:**
 - Sell user data
-- Share user data with third parties
+- Share user data with third parties, other than Vercel, which hosts the site and provides its visit counts
 - Use data for advertising or tracking
 - Transfer data for credit evaluation or lending purposes
 - Use data for any purpose unrelated to providing Make I Deploy Today?'s functionality
@@ -78,16 +83,16 @@ Your data is only transmitted over HTTPS to our secure API endpoint. We recommen
 ## User Rights
 
 You have the right to:
-- Not use our service (web application, Chrome extension, or mobile app)
+- Not use our service (web application, browser extension, or mobile app)
 - Stop using our service at any time
-- Know what data is being collected (answer: none for personal info)
+- Know what data is being collected (listed above)
 - Request clarification about our data practices
 
 ## Open Source
 
 Make I Deploy Today? is open-source under the WTFPL license. You can:
 - Review the complete source code
-- Verify we don't collect personal data
+- Verify what data is used
 - Contribute improvements
 - Fork for personal use
 
@@ -105,12 +110,12 @@ We may update this Privacy Policy from time to time. Major changes will be docum
 
 ## GDPR Compliance
 
-Since Make I Deploy Today? collects **no personal data**, GDPR data subject rights (access, deletion, portability) do not apply. If you have concerns, please contact us via the GitHub repository.
+Our code keeps no record of you, so we hold nothing to look up, export or delete. For any request or concern about your data, please contact us via the GitHub repository.
 
 ## California Privacy Rights
 
-Make I Deploy Today? does not collect personal information as defined by CCPA, so its requirements do not apply.
+We do not sell your personal information. For any request, please contact us via the GitHub repository.
 
 ---
 
-**Summary:** Make I Deploy Today? is privacy-respecting software. We collect zero personal data. The only information sent to our servers are the optional timezone and language preferences you explicitly choose to submit.
+**Summary:** Make I Deploy Today? is privacy-respecting software. It uses your timezone and language to answer you, and our code does not store them on our servers. Vercel hosts the site, receives your IP address, and measures visits to the website with Vercel Analytics.

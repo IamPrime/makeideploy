@@ -246,10 +246,10 @@ Every push to `master` update one **release pull request** (from [release-please
 
 ## 🔐 Privacy Policy
 
-We respect your privacy. **The application and Chrome Extension collect zero personal data.**
+We respect your privacy. **There are no accounts, and our code stores no data about you on our servers.**
 
 See our complete [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for details on:
-- What data is collected (none for personal info)
+- What data is used and why
 - How API calls work
 - Your data rights and our security practices
 
