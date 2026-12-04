@@ -4,6 +4,13 @@ All notable changes to makeideploy.today. From 2.4.0 on, new entries are
 written by the release workflow from the commit messages (see
 [Releases](README.md#releases)).
 
+## [2.5.2](https://github.com/IamPrime/makeideploy/compare/v2.5.1...v2.5.2) (2026-12-04)
+
+
+### Fixes
+
+* **extension:** start the background script and drop an unused permission ([2030cb9](https://github.com/IamPrime/makeideploy/commit/2030cb9300dc86dc8eb17fa817b4614ac6d3f563))
+
 ## [2.5.1](https://github.com/IamPrime/makeideploy/compare/v2.5.0...v2.5.1) (2026-12-02)
 
 
