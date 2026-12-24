@@ -20,7 +20,5 @@
   "background": {
     "service_worker": "service-worker.js"
   },
-  "host_permissions": [
-    "https://makeideploy.today/*"
-  ]
+  "host_permissions": ["https://makeideploy.today/*"]
 }

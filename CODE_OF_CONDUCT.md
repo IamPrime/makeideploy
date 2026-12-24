@@ -8,44 +8,44 @@ We dey promise say we go make our community be like open market wey everybody fi
 
 Good tin wey we like:
 
-* Use sweet language wey carry everybody
-* Respect how other person think and feel
-* Accept advice wey go help you better
-* Always think about wetin go help our community
-* Show love and understand to other people
+- Use sweet language wey carry everybody
+- Respect how other person think and feel
+- Accept advice wey go help you better
+- Always think about wetin go help our community
+- Show love and understand to other people
 
 Bad tin wey we no go accept:
 
-* Use bad or sexy talk wey go make person vex
-* Insult people or talk dem down
-* Follow person dey disturb am for public or private
-* Share person contact or address without dem permission
-* Do anytin wey go make person feel bad for work
+- Use bad or sexy talk wey go make person vex
+- Insult people or talk dem down
+- Follow person dey disturb am for public or private
+- Share person contact or address without dem permission
+- Do anytin wey go make person feel bad for work
 
 ## Our Responsibility
 
 Our leaders:
 
-* Go explain our rules well
-* Go take fair action if anybody break rule
-* Fit remove or ban anybody wey no follow our rules
-* Go protect our community from bad behavior
+- Go explain our rules well
+- Go take fair action if anybody break rule
+- Fit remove or ban anybody wey no follow our rules
+- Go protect our community from bad behavior
 
 ## Where Our Rules Apply
 
 Our rules dey everywhere:
 
-* For our project space
-* For public places
-* When you dey represent our project
-* For online and offline meetings
+- For our project space
+- For public places
+- When you dey represent our project
+- For online and offline meetings
 
 ## How We Go Handle Bad Behavior
 
-* If anybody do bad tin, you fit report am
-* Send message to our team
-* We go look into am and take action
-* We go keep your report secret
+- If anybody do bad tin, you fit report am
+- Send message to our team
+- We go look into am and take action
+- We go keep your report secret
 
 ## Who Make This Rules
 
@@ -58,4 +58,4 @@ wey dey [here].
 
 If you get question, [check].
 
-*Disclaimer: Dis text na AI generate am.*
+_Disclaimer: Dis text na AI generate am._

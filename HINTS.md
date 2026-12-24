@@ -17,16 +17,16 @@ echo "* @<owner-1> @<owner-2>" > CODEOWNERS
 ## How person fit change the test files
 
 1. First-first, change the `time.ts` file
-   * After dat one, change the `time.test.ts` file
-   * Run the tests with this command:
+   - After dat one, change the `time.test.ts` file
+   - Run the tests with this command:
 
-    ```bash
-    npm test tests/time.test.ts -- --watch
-    ```
+   ```bash
+   npm test tests/time.test.ts -- --watch
+   ```
 
 2. If na the `day.test.ts` file you wan change
-   * First change the `time.ts` file
-   * Then run the tests with this command:
+   - First change the `time.ts` file
+   - Then run the tests with this command:
 
 ```bash
 npm test tests/day.test.ts -- --watch
@@ -54,7 +54,7 @@ Remove the `-- --watch` flag if you wan stop the watch process.
    - Add the translation keys to all 7 locale JSON files in `locales/`
 
 3. First-first, change the `constants.ts` file.
-This na because the changes wey you dun make for `time.ts` and `reasons.ts` files go affect am.
+   This na because the changes wey you dun make for `time.ts` and `reasons.ts` files go affect am.
 
 Alright, make I rewrite am for you for pidgin:
 
@@ -64,45 +64,45 @@ Na these steps you go follow:
 
 1. Clone the repo:
 
-    ```bash
-    git clone https://github.com/original-owner/repo-name.git
-    cd repo-name
-    ```
+   ```bash
+   git clone https://github.com/original-owner/repo-name.git
+   cd repo-name
+   ```
 
 2. Comot the .git folder to delete all the history:
 
-    ```bash
-    rm -rf .git
-    ```
+   ```bash
+   rm -rf .git
+   ```
 
 3. Start new git repo:
 
-    ```bash
-    git init
-    ```
+   ```bash
+   git init
+   ```
 
 4. Add all the files to the new repo:
 
-    ```bash
-    git add .
-    ```
+   ```bash
+   git add .
+   ```
 
 5. Do your first commit:
 
-    ```bash
-    git commit -m "First commit"
-    ```
+   ```bash
+   git commit -m "First commit"
+   ```
 
 6. If you wan push am to new GitHub repo:
-   * Create new empty repo for GitHub
-   * Add the new repo as remote:
+   - Create new empty repo for GitHub
+   - Add the new repo as remote:
 
      ```bash
      git remote add origin https://github.com/your-username/new-repo-name.git
      ```
 
-   * Push your code to the new repo:
-  
+   - Push your code to the new repo:
+
      ```bash
      git push -u origin master
      ```

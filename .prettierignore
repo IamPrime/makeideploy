@@ -1,0 +1,7 @@
+# Written by tools: formatting them would be undone on their next run.
+coverage/
+test_reports/
+.impeccable/
+helpers/holidays-data.json
+CHANGELOG.md
+next-env.d.ts

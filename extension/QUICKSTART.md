@@ -3,26 +3,32 @@
 ## 🚀 Get Up and Running in 5 Minutes
 
 ### Step 1: Load in Chrome (1 minute)
+
 1. Open `chrome://extensions/` in Chrome
 2. Toggle **Developer mode** (top right)
 3. Click **Load unpacked** → Select the `extension` folder
 4. Done! You should see the "MD" icon in your toolbar
 
 ### Step 2: Test It (1 minute)
+
 1. Click the extension icon
 2. See the deployment wisdom
 3. Try changing the timezone
 4. Click "Visit Site" to see full app
 
 ### Step 3: Share It (1 minute)
+
 Want to publish to Chrome Web Store?
 
 1. Update the link in `component/footer.tsx`:
+
 ```tsx
-href="https://chromewebstore.google.com/detail/make-i-deploy-today/YOUR_EXTENSION_ID"
+href =
+  'https://chromewebstore.google.com/detail/make-i-deploy-today/YOUR_EXTENSION_ID'
 ```
 
 2. Create release package:
+
 ```bash
 npm run build:extension
 ```
@@ -35,13 +41,13 @@ npm run build:extension
 
 ## File Reference
 
-| File | Purpose |
-|------|---------|
-| `manifest.json` | Extension configuration |
-| `popup.html` | Popup UI |
-| `popup.js` | Popup logic |
-| `service-worker.js` | Background worker |
-| `icons/` | Pre-generated extension icons |
+| File                | Purpose                       |
+| ------------------- | ----------------------------- |
+| `manifest.json`     | Extension configuration       |
+| `popup.html`        | Popup UI                      |
+| `popup.js`          | Popup logic                   |
+| `service-worker.js` | Background worker             |
+| `icons/`            | Pre-generated extension icons |
 
 ---
 
@@ -62,10 +68,12 @@ npm run test      # Run tests
 ## What Users See
 
 **In Chrome Toolbar:**
+
 - Split red/green icon (dots pattern)
 - Shows "Make I Deploy Today?" on hover
 
 **Popup (220x400px):**
+
 - Tagline: "Pidgin Wisdom for Developers"
 - Big YES or NO decision
 - Witty reason why
@@ -76,11 +84,11 @@ npm run test      # Run tests
 
 ## Common Issues
 
-| Problem | Solution |
-|---------|----------|
-| "Could not load extension" | Check manifest.json syntax |
-| Popup is blank | Right-click → Inspect popup → Check console |
-| API not responding | Verify https://makeideploy.today/api is accessible |
+| Problem                    | Solution                                           |
+| -------------------------- | -------------------------------------------------- |
+| "Could not load extension" | Check manifest.json syntax                         |
+| Popup is blank             | Right-click → Inspect popup → Check console        |
+| API not responding         | Verify https://makeideploy.today/api is accessible |
 
 ---
 

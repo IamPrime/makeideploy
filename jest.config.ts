@@ -5,7 +5,7 @@ const config = {
   coverageDirectory: 'coverage',
   // CI runs `jest --coverage`, which fails below this (see
   // .github/workflows/run-tests.yml).
-  coverageThreshold: { global: { statements: 90, lines: 90 } },
-};
+  coverageThreshold: { global: { statements: 90, lines: 90 } }
+}
 
 export default config

@@ -3,6 +3,7 @@
 ## Quick Start
 
 ### 1. Load Extension in Chrome (Development)
+
 1. Open `chrome://extensions/` in your Chrome browser
 2. Enable **Developer mode** (toggle in top right corner)
 3. Click **Load unpacked** button
@@ -10,6 +11,7 @@
 5. The extension will appear in your Chrome toolbar!
 
 ### 2. Test the Extension
+
 1. Click the extension icon in the toolbar (should be purple with "MD")
 2. You should see a popup showing deployment wisdom
 3. Try changing the timezone at the bottom
@@ -63,16 +65,19 @@ extension/
 ## Troubleshooting
 
 ### "Could not load extension" error?
+
 - Check manifest.json syntax (must be valid JSON)
 - Ensure all referenced files exist
 - Check browser console for detailed error message
 
 ### Popup shows blank?
+
 - Right-click extension icon → "Inspect popup"
 - Check console for JavaScript errors
 - Verify API endpoint is reachable: https://makeideploy.today/api
 
 ### Extension not appearing in toolbar?
+
 - Check `chrome://extensions/` - extension should be listed
 - Click pin icon next to extension name to show in toolbar
 - If not listed, check that manifest.json is valid

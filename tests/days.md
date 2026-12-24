@@ -23,4 +23,4 @@ it('returns true if it is a holiday', () => {
 
 Na so o! If you follow these steps, you go fit add new test cases to the `Time` class to make sure say e dey work well-well for all days and times.
 
-*Disclaimer: Dis text na AI generate am.*
+_Disclaimer: Dis text na AI generate am._

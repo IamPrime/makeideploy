@@ -50,10 +50,12 @@ extension/
 ## Customization
 
 ### Change Timezone in Popup
+
 - The extension allows users to enter any valid IANA timezone name
 - Examples: `Africa/Lagos`, `America/Chicago`, `Asia/Tokyo`
 
 ### Visit Full Website
+
 - Button in popup opens the full experience at [makeideploy.today](https://makeideploy.today)
 
 ## Development
@@ -75,7 +77,7 @@ from PIL import Image, ImageDraw, ImageFont
 def create_icon(size, filename):
     img = Image.new('RGB', (size, size), color='#667eea')
     draw = ImageDraw.Draw(img)
-    
+
     # Draw text in center
     text = "MD"
     bbox = draw.textbbox((0, 0), text)
@@ -83,7 +85,7 @@ def create_icon(size, filename):
     x = (size - w) // 2
     y = (size - h) // 2
     draw.text((x, y), text, fill='white')
-    
+
     img.save(filename)
 
 for size in [16, 48, 128]:
@@ -100,11 +102,13 @@ for size in [16, 48, 128]:
 ### Debugging
 
 Opening the popup and seeing errors? Check the console:
+
 1. Right-click the extension icon
 2. Select **Inspect popup**
 3. Check the console for errors
 
 For service worker debugging:
+
 1. Go to `chrome://extensions/`
 2. Click **Details** on the extension
 3. Click **Service worker** to see logs
@@ -127,11 +131,13 @@ GET https://makeideploy.today/api?tz={timezone}
 ```
 
 **Parameters:**
+
 - `tz` (optional) - IANA timezone string (default: the caller IP timezone, else UTC; the extension always sends one)
 - `lng` (optional) - Language code: pcm, sw, yo, ig, ha, zu, am
 - `date` (optional) - Date in YYYY-MM-DD format
 
 **Response:**
+
 ```json
 {
   "timezone": "Africa/Lagos",
@@ -147,17 +153,20 @@ GET https://makeideploy.today/api?tz={timezone}
 ## Troubleshooting
 
 ### Extension not loading?
+
 - Ensure Developer mode is enabled
 - Check that all required files are in the extension folder
 - Verify manifest.json has valid JSON syntax
 
 ### Popup shows error?
+
 - Check internet connection
 - Verify API endpoint is reachable
 - Check timezone format (should be IANA format like Africa/Lagos)
 - Open Developer Tools to see detailed error message
 
 ### Icons not showing?
+
 - Create PNG files in `icons/` folder with correct sizes
 - Ensure filenames match manifest.json exactly
 - Refresh the extension on `chrome://extensions/`
@@ -169,6 +178,7 @@ Same as main project (WTFPL)
 ## Contributing
 
 Found a bug? Want to improve the extension?
+
 - Open an issue on [GitHub](https://github.com/IamPrime/makeideploy)
 - Submit a pull request with your improvements
 - Join the conversation in Pidgin! 🇳🇬
