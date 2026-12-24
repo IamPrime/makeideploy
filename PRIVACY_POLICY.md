@@ -22,6 +22,7 @@ The browser extension does not read or change the web pages you visit.
 ### What We Do NOT Collect
 
 Make I Deploy Today? does **not** ask for or collect:
+
 - ✓ Personal identification information (name, email, address, etc.)
 - ✓ Your browsing history on other sites
 - ✓ Precise location, such as GPS
@@ -33,6 +34,7 @@ Make I Deploy Today? does **not** ask for or collect:
 ### Stored On Your Device
 
 The website remembers two preferences so they persist between visits:
+
 - `lng` cookie - the language you picked, only once you pick one. It is sent with your page requests so the page arrives in your language, and is used for nothing else. Without it the page is in Nigerian Pidgin.
 - `theme` in local storage - light or dark, only once you change it yourself. It never leaves your device.
 
@@ -44,11 +46,14 @@ The page answers for your own timezone. Our host, Vercel, tells the page which t
 
 The **Share** button's link carries the timezone shown, so whoever opens it sees the same place's answer.
 
+The **Ko-fi** link under "For dem developers", and the **Buy me a coffee** button shown on 13 February, are plain links to Ko-fi. The button's picture is served by this site, so your browser contacts Ko-fi only if you click one.
+
 The **Share** button uses your device's own share menu, or copies a link to your clipboard. Nothing about what you share, or where, is sent to us.
 
 ## How Your Data Is Used
 
 Your timezone, language and any API parameters are used solely to:
+
 1. Determine the correct timezone for deployment decision logic
 2. Return deployment advice in your preferred language
 3. Calculate the decision based on the date you specify
@@ -60,6 +65,7 @@ Your timezone, language and any API parameters are used solely to:
 ### API Calls
 
 The browser extension makes requests to:
+
 - **Endpoint:** `https://makeideploy.today/api`
 - **Purpose:** Fetch deployment decision and advice
 - **Data Sent:** Timezone and language. The browser extension starts with your browser's timezone until you pick another.
@@ -67,6 +73,7 @@ The browser extension makes requests to:
 ## Data Sharing & Third Parties
 
 We **do not:**
+
 - Sell user data
 - Share user data with third parties, other than Vercel, which hosts the site and provides its visit counts
 - Use data for advertising or tracking
@@ -76,6 +83,7 @@ We **do not:**
 ## Security
 
 Your data is only transmitted over HTTPS to our secure API endpoint. We recommend:
+
 - Keep your browser updated
 - Use the latest Chrome version
 - Report security issues to the repository maintainers
@@ -83,6 +91,7 @@ Your data is only transmitted over HTTPS to our secure API endpoint. We recommen
 ## User Rights
 
 You have the right to:
+
 - Not use our service (web application, browser extension, or mobile app)
 - Stop using our service at any time
 - Know what data is being collected (listed above)
@@ -91,6 +100,7 @@ You have the right to:
 ## Open Source
 
 Make I Deploy Today? is open-source under the WTFPL license. You can:
+
 - Review the complete source code
 - Verify what data is used
 - Contribute improvements
@@ -101,6 +111,7 @@ Make I Deploy Today? is open-source under the WTFPL license. You can:
 ## Contact
 
 For privacy-related questions or concerns:
+
 - Open an issue on [GitHub](https://github.com/IamPrime/makeideploy/issues)
 - Check the [README](https://github.com/IamPrime/makeideploy)
 

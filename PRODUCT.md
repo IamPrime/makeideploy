@@ -15,6 +15,7 @@ Developers anywhere who enjoy the "don't deploy on Friday" joke. Someone about t
 makeideploy.today answers "Make I Deploy Today?" with a big yes/no verdict and a funny, localized reason based on the day, the time and the user's timezone. It exists to make tech people laugh small before they ship.
 
 Success is two things at once:
+
 - **Shared:** people screenshot it, drop links in team chats, and the OG cards circulate.
 - **Portfolio:** the project shows the author's craft (design, i18n, the Chrome extension, the API and Slack integration) and can be pointed to as a case study.
 
@@ -34,7 +35,7 @@ A Pidgin-English take on shouldideploy that speaks seven African languages: Nige
 ## Capabilities and Constraints
 
 - Next.js 16 (pages router), React 19, TypeScript, deployed on Vercel with Vercel Analytics.
-- Verdict logic in `helpers/time.ts`: Thursday/Friday afternoons, Fridays, weekends, the 22nd, Christmas Eve/Christmas, New Year, and a Feb 12–13 birthday each have their own reason sets.
+- Verdict logic in `helpers/time.ts`: Thursday/Friday afternoons, Fridays, weekends, the 22nd, Christmas Eve/Christmas/Boxing Day, New Year, Good Friday to Easter Monday, and a Feb 12–13 birthday each have their own reason sets.
 - Timezone switchable via the `tz` query param; the verdict and favicon follow it.
 - Press Space or click to get a new reason.
 - Light and dark theme toggle (stored in localStorage).

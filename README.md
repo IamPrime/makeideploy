@@ -104,9 +104,10 @@ npm run generate:icons  # Create extension icons
 ```
 
 Then:
+
 1. Go to `chrome://extensions/`
 2. Enable Developer mode (toggle top right)
-3. Click "Load unpacked" 
+3. Click "Load unpacked"
 4. Select the `extension` folder
 5. Done! Icon go appear for you
 
@@ -132,7 +133,7 @@ You fit add some optional parameters wey go customize API response:
 
 - `r`: The key of one reason (the `reason` wey the API return, or the `r` for Share link). If e fit today rule, you go get that same reason back; otherwise na random one.
 
-- `date`: Date wey you want check. Default na today. Put correct date string for this format `YYYY-MM-DD`, like `2024-11-18`.
+- `date`: Date wey you want check. Default na today. Put correct date string for this format `YYYY-MM-DD`, like `2024-11-18`. The answer na for 12 noon that day (so the 4PM rule no count); the site `?date=` preview do the same.
 
 - `lng`: Language/locale wey you want. Supported values: `pcm`, `sw`, `yo`, `ig`, `ha`, `zu`, `am`. Default na `pcm`.
 
@@ -176,11 +177,13 @@ https://makeideploy.today/api?tz=Africa/Nairobi&date=2026-12-12&lng=sw
 
 ### Holidays
 
-When the timezone belong to Nigeria, Kenya, Tanzania, South Africa, Ethiopia, the US or the UK (plus Puerto Rico, the US Virgin Islands, Guam and American Samoa, wey get their own holidays like Puerto Rico Constitution Day and Guam Liberation Day), the site and API dey check that country public holidays (Thanksgiving, Labour Day, Eid, Independence Day and the rest). If na day off, the answer na **no** and the page turn red, with the holiday name instead of YES/NO and a small ✕ (or ✓ for yes) so the answer no depend on colour alone. Observances like Valentine's Day just show their name. `UTC` and other timezones only get the worldwide days (Christmas, New Year).
+The site and API dey check the public holidays of the country wey your timezone belong to, for about 200 countries (Thanksgiving, Bastille Day, Eid, Independence Day and the rest; Puerto Rico, the US Virgin Islands, Guam and American Samoa get their own). Timezone wey many countries share, like `Africa/Lagos`, na for the city own country (Nigeria). If na day off, the answer na **no** and the page turn red, with the holiday name instead of YES/NO and a small ✕ (or ✓ for yes) so the answer no depend on colour alone. Observances like Valentine's Day just show their name. `UTC`, generic zones like `CET`, and the few countries wey no get data only get the worldwide days (Christmas Eve, Christmas, Boxing Day, New Year's Eve and New Year, and Good Friday to Easter Monday), and the pill name those ones too, for your language.
+
+Some seasons get their own look, for every timezone: 1–30 December (Santa for no, the Cheetah Web Services cheetah for yes, with snow), New Year's Eve (all of 31 December) to 7 January (stars and confetti), Palm Sunday to Easter Monday (bunny and chick), and 12–13 February (cake and balloon). The gold pill, the tab icon, the share picture and the Slack icon all follow, and so does the page colour on no days (yes days stay green). On 13 February a Ko-fi **Buy me a coffee** button show beside the Space hint, for the page only (no for the share picture, API or Slack); the footer get a plain Ko-fi link every day. Regenerate the logos with `node scripts/build-logos.mjs`.
 
 Holiday names come for the country own language when e dey (Swahili for Kenya, Amharic for Ethiopia); otherwise na the official English name.
 
-**Upkeep:** `helpers/holidays-data.json` hold the holiday *rules* ("fourth Thursday of November", "Easter Monday", the lunar calendar for Eid), no be dates, so every new year work by itself. E only need update when government add, move or rename holiday: the **holiday data** workflow check [date-holidays](https://github.com/commenthol/date-holidays) every month and open pull request if anything change. Moon-sighting holidays (Eid, Mawlid) dey calculated, so the official date fit differ by one day from wetin government announce.
+**Upkeep:** `helpers/holidays-data.json` hold the holiday _rules_ ("fourth Thursday of November", "Easter Monday", the lunar calendar for Eid), no be dates, so every new year work by itself. E only need update when government add, move or rename holiday: the **holiday data** workflow check [date-holidays](https://github.com/commenthol/date-holidays) every month and open pull request if anything change. Moon-sighting holidays (Eid, Mawlid) dey calculated, so the official date fit differ by one day from wetin government announce.
 
 ### Weekends
 
@@ -236,7 +239,9 @@ Example response:
 
 Favicon created by **emilegraphics** from the NOUN Project at [favicon-credit]
 
-Public holiday data from [date-holidays](https://github.com/commenthol/date-holidays) © its contributors, licensed [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/). The subset for our countries dey for `helpers/holidays-data.json`; regenerate am with `node scripts/build-holidays.mjs`.
+Season logos use [Twemoji](https://github.com/jdecked/twemoji) art © Twitter, Inc and other contributors, licensed [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). December yes logo na the Cheetah Web Services cheetah.
+
+Public holiday data from [date-holidays](https://github.com/commenthol/date-holidays) © its contributors, licensed [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/). The countries wey get timezone, plus which country each timezone belong to, dey for `helpers/holidays-data.json`; regenerate am with `node scripts/build-holidays.mjs`.
 
 ## Releases
 
@@ -249,6 +254,7 @@ Every push to `master` update one **release pull request** (from [release-please
 We respect your privacy. **There are no accounts, and our code stores no data about you on our servers.**
 
 See our complete [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for details on:
+
 - What data is used and why
 - How API calls work
 - Your data rights and our security practices
@@ -265,4 +271,5 @@ Abeg check am for [license-link] || WTFPL - You fit do anytin wey you want with 
 [api-endpoint]: https://makeideploy.today/api
 [favicon-credit]: https://thenounproject.com/search/?q=dot&i=1359410
 [license-link]: https://github.com/IamPrime/makeideploy/blob/master/LICENSE
+
 <!-- End of README.md -->

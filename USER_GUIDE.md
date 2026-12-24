@@ -5,6 +5,7 @@
 **Make I Deploy Today?** na tool wey go yan you whether you suppose deploy code now or make you wait small. E yarn pure Pidgin and e dey give reason based on day, time, and your timezone.
 
 We dey check:
+
 - **Which day be today** (Friday? e no too good 😅)
 - **Wetin time be** (Afternoon dey risky pass)
 - **Holidays** (Christmas, New Year, all dat)
@@ -27,6 +28,7 @@ We dey check:
 #### **Change Your Language**
 
 For bottom of page you go see **Language** selector. Each language dey show for im own name, so you go find your own sharp sharp:
+
 - **Naijá** — Nigerian Pidgin (default)
 - **Kiswahili** — Swahili
 - **Yorùbá** — Yoruba
@@ -41,13 +43,14 @@ The whole page go change: question, YES/NO answer, reason and the buttons. Your 
 
 #### **Light or Dark**
 
-The page go follow your phone or computer setting (light or dark) by default. If you want change am, tap the word after **How e go look** for bottom of page. Once you change am, the page go remember your choice.
+The page go follow your phone or computer setting (light or dark) by default. If you want change am, tap the word after **How e dey look** for bottom of page. Once you change am, the page go remember your choice.
 
 #### **Change Your Timezone**
 
 The page go answer for your own timezone from the start: e use the timezone wey your connection show (or your browser own), so for Lagos you go see Lagos answer without touching anything. A link wey get `?tz=` always win, so shared link still show the sharer timezone. If the `?tz=` no be real timezone, the page go tell you ("We no sabi …") and show your own time instead.
 
 To check another place, use the dropdown wey say "Time for" for bottom of page:
+
 - Pick from list (e.g. `Africa/Lagos`, `America/New_York`, `Asia/Tokyo`)
 - The reason and color go change quick quick
 - URL go add `?tz=Your/Timezone` so you fit share am with your people
@@ -57,9 +60,18 @@ To check another place, use the dropdown wey say "Time for" for bottom of page:
 
 On computer, press **Space** key or click the "Press Space abi click am" button. On phone, tap the button under the reason. You go get another random reason. E fit show same thing again (na random), so carry go.
 
+#### **Check Another Day**
+
+Add `?date=YYYY-MM-DD` to the link (like `?date=2026-12-25`) to see how that day go look. The line under the reason go say "Na Fri 25 Dec 2026 we dey show", and **Carry me go today** go bring you back. The answer na for 12 noon that day, so the 4PM rule no dey count. If the date no be real date, the page go tell you and show today instead.
+
+#### **Seasons and My Birthday**
+
+December (snow), New Year's Eve to 7 January (stars and confetti), Palm Sunday to Easter Monday (eggs) and 12–13 February (balloons) get their own look. For no days the page take the season colour; yes days stay green. On my birthday (13 February) one **Buy me a coffee** button go show beside "Press Space abi click am", if you wan buy me drink for Ko-fi.
+
 #### **YES or NO**
 
 The answer dey for side of the question, so you no need guess:
+
 - **YES** = You fit deploy, go ahead. The whole page go turn **green**
 - **NO** = No be today o. The whole page go turn **red** (wait make you breathe reach ten)
 
@@ -69,30 +81,33 @@ For holiday (Thanksgiving, Christmas, Eid, Independence Day...), the holiday nam
 
 Tap the round share button for bottom-right corner. For phone (and most computers) e go open your share menu so you fit send am to WhatsApp, Slack, X or anywhere. If your browser no get share menu, e go copy the link and show "Link don copy!". If copy no work, e go tell you and give you "Post am for X" to share am there. The link wey you share go carry your language and timezone, and the preview picture (for WhatsApp, X, Slack...) go show exactly wetin you see that moment: your city, YES/NO or the holiday, and your reason. Whoever open the link the same day go see that same reason.
 
+Your share menu fit take a second to open (for Windows na separate app wey dey start). While e dey come, small ring go spin round the button, and the button go stay dim until you finish share or close the menu. Extra tap that time no go do anything.
+
 #### **For Developers**
 
-Tap **+ For developers** for bottom of page to see the GitHub source, the REST and Slack API links, and the Chrome and Edge extensions.
+Tap **+ For developers** for bottom of page to see the GitHub source, the REST and Slack API links, the Chrome and Edge extensions, and my Ko-fi link. The Chrome install guide open for middle of the screen.
 
 #### **Keyboard and Screen Readers**
 
-Every button and dropdown fit work with keyboard (Tab to move, Enter or Space to press), and you go see clear outline for the one wey dey focused. Screen readers go hear the YES/NO answer (even for holiday, before the name) and every new reason. The page get proper main and footer areas, so screen reader fit jump between the answer and the settings.
+Every button and dropdown fit work with keyboard (Tab to move, Enter or Space to press), and you go see clear outline for the one wey dey focused. Screen readers go hear the YES/NO answer (even for holiday, before the name) and every new reason. When you tap Share, dem go hear "Share dey open…" while the share menu dey come, and the birthday Ko-fi button get name for your own language. The page get proper main and footer areas, so screen reader fit jump between the answer and the settings.
 
 ---
 
 ### When E Go Say "Yes"?
 
 E go tell you "Yes, deploy na" if:
+
 - ✔️ Na Monday to Thursday (not Friday o)
 - ✔️ No be weekend (Saturday or Sunday for most places; for Saudi Arabia, Egypt and others na Friday–Saturday, for Afghanistan and Iran na Thursday–Friday)
-- ✔️ No be Christmas, New Year, or public holiday for your timezone country (Nigeria, Kenya, Tanzania, South Africa, Ethiopia, US, UK, Puerto Rico, US Virgin Islands, Guam, American Samoa)
+- ✔️ No be Christmas Eve, Christmas, Boxing Day, New Year, Good Friday to Easter Monday, birthday (13 Feb), or public holiday for your timezone country (about 200 countries)
 - ✔️ Time no pass 4PM (16:00)
 - ✔️ No be 22nd of any month (especially Friday 22nd wey be cursed 🧿)
-- ✔️ No be my birthday eve or birthday (February 13th wey be special day)
-
+- ✔️ No be my birthday (February 13th wey be special day)
 
 ### When E Go Say "No"?
 
 E go give you "No be today" reason if ANY of these happen:
+
 - Na **Friday** (always Friday get wahala)
 - Na **weekend** (Saturday or Sunday, or the local weekend: the page go show am like "Weekend na Fri–Sat")
 - Na the **last work day before weekend** where weekend no be Saturday–Sunday (Thursday for Riyadh, Wednesday for Kabul)
@@ -100,18 +115,19 @@ E go give you "No be today" reason if ANY of these happen:
 - Time don pass **4PM** (afternoon danger zone dey there)
 - Na **Thursday late afternoon** (time run close to Friday)
 - Na **22nd day** (especially if Friday 22nd)
-- Na **February 12th** (birthday eve — stop work, go celebrate)
-- Na **February 13th** (birthday — it's a special day, no deploy)
+- Na **February 13th** (my birthday: always no, whatever day e fall). February 12th, the eve, follow the normal rules, just with birthday reasons
 
 ### Example Reasons
 
 **Good reasons** (deploy fit work):
+
 - "I no see why you no go do am"
 - "Carry go my guy!"
 - "Gbosa! Do am"
 - "Ship am! 🚢"
 
 **Bad reasons** (better you wait):
+
 - "Ah ah, today na Friday o"
 - "Why you no wait till Monday?"
 - "You don run test? I no think so"
@@ -126,43 +142,49 @@ E go give you "No be today" reason if ANY of these happen:
 You fit use API make you add this tool for your CI/CD, bots or tools wey you dey build.
 
 #### **Base URL**
+
 ```url
 https://makeideploy.today/api
 ```
 
 #### **Query Parameters**
 
-| Parameter | Required | Example | Default |
-|-----------|----------|---------|---------|
-| `tz`      |     No   | `Africa/Lagos` | `UTC` |
-| `date`    |     No   | `2024-11-18` | Today |
-| `lng`     |     No   | `sw` | `pcm` |
+| Parameter | Required | Example        | Default |
+| --------- | -------- | -------------- | ------- |
+| `tz`      | No       | `Africa/Lagos` | `UTC`   |
+| `date`    | No       | `2024-11-18`   | Today   |
+| `lng`     | No       | `sw`           | `pcm`   |
 
 Supported `lng` values: `pcm`, `sw`, `yo`, `ig`, `ha`, `zu`, `am`
 
 #### **Examples**
 
 **1. Default one (UTC, today)**
+
 ```bash
 GET https://makeideploy.today/api
 ```
 
 **2. Use your timezone**
+
 ```bash
 GET https://makeideploy.today/api?tz=Africa/Lagos
 ```
 
-**3. Check specific date**
+**3. Check specific date** (the answer na for 12 noon that day)
+
 ```bash
 GET https://makeideploy.today/api?date=2024-11-18
 ```
 
 **4. Specific date plus your timezone**
+
 ```bash
 GET https://makeideploy.today/api?tz=America/Chicago&date=2024-11-18
 ```
 
 **5. Specific language**
+
 ```bash
 GET https://makeideploy.today/api?tz=Africa/Nairobi&lng=sw
 ```
@@ -184,6 +206,7 @@ API go return you JSON wey look like dis:
 ```
 
 **Field Explanations:**
+
 - `timezone` — Timezone wey you ask for
 - `date` — The date/time for ISO format
 - `lng` — Language/locale wey dey active
@@ -200,6 +223,7 @@ curl "https://makeideploy.today/api?tz=America/New_York&date=2024-11-22"
 ```
 
 **Response na:**
+
 ```json
 {
   "timezone": "America/New_York",
@@ -216,16 +240,17 @@ curl "https://makeideploy.today/api?tz=America/New_York&date=2024-11-22"
 You fit use Slack slash command make your team check before dem dey deploy.
 
 #### **Slack API Endpoint**
+
 ```url
 https://makeideploy.today/api/slack
 ```
 
 #### **Query Parameters**
 
-| Parameter | Example | Wetin He Do |
-|-----------|---------|------------|
+| Parameter | Example        | Wetin He Do           |
+| --------- | -------------- | --------------------- |
 | `tz`      | `Africa/Lagos` | Timezone for response |
-| `lng`     | `yo`    | Language for response |
+| `lng`     | `yo`           | Language for response |
 
 #### **How to Set Am Up**
 
@@ -246,7 +271,7 @@ https://makeideploy.today/api/slack
 
 After setup, type this for Slack with your timezone:
 
-``` 
+```
 /deploy Africa/Lagos
 ```
 
@@ -267,44 +292,53 @@ If you type wrong timezone, only you go see the error message (ephemeral). If yo
 When you share link for Facebook, Twitter or anywhere, e get preview image. Our OG API dey generate am fresh-fresh.
 
 #### **OG Image Endpoint**
+
 ```
 https://makeideploy.today/api/og
 ```
 
 #### **Query Parameters**
 
-| Parameter | Example | Wetin He Do |
-|-----------|---------|------------|
-| `tz` | `Africa/Lagos` | Show reason for that timezone |
-| `date` | `2024-11-18` | Show reason for that date |
-| `lng` | `am` | Show reason in that language |
-| `at` | `1795701600000` | The moment to show (milliseconds since 1970, within the last year). The Share button add am |
-| `r` | `reason_holiday_0` | The reason to show, if e fit the answer for that moment. The Share button add am |
+| Parameter | Example            | Wetin He Do                                                                                 |
+| --------- | ------------------ | ------------------------------------------------------------------------------------------- |
+| `tz`      | `Africa/Lagos`     | Show reason for that timezone                                                               |
+| `date`    | `2024-11-18`       | Show reason for that date                                                                   |
+| `lng`     | `am`               | Show reason in that language                                                                |
+| `at`      | `1795701600000`    | The moment to show (milliseconds since 1970, within the last year). The Share button add am |
+| `r`       | `reason_holiday_0` | The reason to show, if e fit the answer for that moment. The Share button add am            |
 
 #### **Examples How You Fit Use Am**
 
 **Default preview**
+
 ```
 https://makeideploy.today/api/og
 ```
+
 Show current UTC moment: YES/NO (or holiday name) and reason, with the city for top corner.
 
 **Share with your timezone**
+
 ```
 https://makeideploy.today/api/og?tz=America/Los_Angeles
 ```
+
 When you share for Twitter, e go show LA timezone reason.
 
 **Check specific date**
+
 ```
 https://makeideploy.today/api/og?date=2024-12-25
 ```
+
 Show what Friday 22nd na Christmas dey look like.
 
 **Both timezone and date**
+
 ```
 https://makeideploy.today/api/og?tz=Asia/Tokyo&date=2024-12-25
 ```
+
 Show Tokyo timezone on Christmas day.
 
 ---
@@ -350,12 +384,12 @@ jobs:
           RESPONSE=$(curl -s "https://makeideploy.today/api?tz=Africa/Lagos")
           IS_SAFE=$(echo $RESPONSE | jq -r '.makeideploy')
           MESSAGE=$(echo $RESPONSE | jq -r '.message')
-          
+
           # Show the result for your team
           echo "Deploy Check Result"
           echo "==================="
           echo $MESSAGE
-          
+
           # If no be safe, fail the check
           if [ "$IS_SAFE" = "false" ]; then
             exit 1
@@ -368,26 +402,24 @@ jobs:
 // Function wey go check if you fit deploy
 async function shouldDeploy(timezone = 'UTC') {
   // Send request to API
-  const response = await fetch(
-    `https://makeideploy.today/api?tz=${timezone}`
-  );
-  const data = await response.json();
-  
+  const response = await fetch(`https://makeideploy.today/api?tz=${timezone}`)
+  const data = await response.json()
+
   // Show the result
-  console.log(`Deploy: ${data.makeideploy ? '✅ YES' : '❌ NO'}`);
-  console.log(`Reason: ${data.message}`);
-  
-  return data.makeideploy;
+  console.log(`Deploy: ${data.makeideploy ? '✅ YES' : '❌ NO'}`)
+  console.log(`Reason: ${data.message}`)
+
+  return data.makeideploy
 }
 
 // Use this function
-shouldDeploy('America/Chicago').then(safe => {
+shouldDeploy('America/Chicago').then((safe) => {
   if (safe) {
-    console.log('Let us ship am! Deploy start now...');
+    console.log('Let us ship am! Deploy start now...')
   } else {
-    console.log('Better you wait, no force am.');
+    console.log('Better you wait, no force am.')
   }
-});
+})
 ```
 
 ### Python Script
@@ -401,11 +433,11 @@ def check_deploy(timezone='UTC'):
     url = f"https://makeideploy.today/api?tz={timezone}"
     response = requests.get(url)
     data = response.json()
-    
+
     # Show result
     print(f"Deploy: {'✅ YES' if data['makeideploy'] else '❌ NO'}")
     print(f"Reason: {data['message']}")
-    
+
     # Return true or false
     return data['makeideploy']
 
@@ -443,6 +475,7 @@ Open dropdown for website, you go see all ~400 timezones we support. Or check IA
 **Wetin Happen:** You get error message about timezone.
 
 **How to Fix:** Check timezone name well:
+
 - ❌ `EST` (no work for IANA)
 - ✅ `America/New_York` (correct one)
 - ❌ `Lagos` (incomplete)
@@ -467,6 +500,7 @@ Use full `Region/City` format always.
 **Wetin Happen:** `/deploy` command take long or no show nothing.
 
 **How to Fix:**
+
 - Check Request URL na exactly: `https://makeideploy.today/api/slack`
 - Make sure timezone parameter valid IANA (like `Africa/Lagos`)
 - Check your Slack workspace fit access API
@@ -512,17 +546,20 @@ Find bug? You get better reason? You want add feature?
 ## System Architecture (For Developers Wey Dey Code)
 
 ### Frontend
+
 - **Framework:** Next.js (React)
 - **UI:** Simple design wey fit all screen sizes
 - **Timezone Support:** Browser `Intl` API + IANA database
 
 ### Backend
+
 - **API:** Next.js API routes (no server needed)
 - **OG Images:** Vercel/OG (dynamic image generation)
 - **Time Logic:** Custom `Time` class (understand all timezone)
 - **Deployed:** Vercel (fast fast)
 
 ### Core Files
+
 - `helpers/time.ts` — Time and timezone logic
 - `helpers/reasons.ts` — Reason builder wey use locale messages
 - `helpers/constants.ts` — Deploy rules (the logic)
@@ -533,7 +570,7 @@ Find bug? You get better reason? You want add feature?
 ### How Data Flow
 
 ```
-User Input (pick timezone) 
+User Input (pick timezone)
     ↓
 Time class (calculate time for that timezone)
     ↓
@@ -578,6 +615,7 @@ Display (show on screen + color)
 
 - **Website:** [makeideploy.today](https://makeideploy.today)
 - **GitHub Repo:** [github.com/IamPrime/makeideploy](https://github.com/IamPrime/makeideploy)
+- **Support:** [ko-fi.com/iamprimus](https://ko-fi.com/iamprimus)
 - **Report Issue:** [GitHub Issues](https://github.com/IamPrime/makeideploy/issues)
 
 ---
