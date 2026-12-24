@@ -4,6 +4,13 @@ All notable changes to makeideploy.today. From 2.4.0 on, new entries are
 written by the release workflow from the commit messages (see
 [Releases](README.md#releases)).
 
+## [2.6.0](https://github.com/IamPrime/makeideploy/compare/v2.5.2...v2.6.0) (2026-12-24)
+
+
+### Features
+
+* seasonal looks, day previews and Prime's birthday ([266debc](https://github.com/IamPrime/makeideploy/commit/266debc05a8b3e95aa97454121769a8c1f4ac9e3))
+
 ## [2.5.2](https://github.com/IamPrime/makeideploy/compare/v2.5.1...v2.5.2) (2026-12-04)
 
 
