@@ -1,8 +1,12 @@
+import type Time from './time'
+
 // Which rule decided today's answer. One list, used by the page (to pick a
 // reason key and to say *why*) and by the APIs (through dayHelper).
 export type DayRule =
   | 'christmas_eve'
   | 'christmas'
+  | 'boxingday'
+  | 'easter'
   | 'newyear'
   | 'holiday'
   | 'weekend_eve'
@@ -16,6 +20,53 @@ export type DayRule =
   | 'weekend'
   | 'afternoon'
   | 'deploy'
+
+const EASTER_DAYS = [
+  'day_good_friday',
+  'day_holy_saturday',
+  'day_easter_sunday',
+  'day_easter_monday'
+]
+
+// The pill's name (a locale key) for the worldwide days and the birthday,
+// in every timezone; null on other days. All of 31 December is the eve, so
+// the name doesn't change at 4pm (before then the holiday data has its own,
+// English one).
+export const dayNameKey = (rule: DayRule, time: Time): string | null => {
+  const today = time.getDate()
+  if (today.getMonth() === 11 && today.getDate() === 31)
+    return 'day_newyear_eve'
+  switch (rule) {
+    case 'newyear':
+      return 'day_newyear'
+    case 'easter':
+      return EASTER_DAYS[time.daysFromEaster() + 2] ?? null
+    case 'christmas_eve':
+    case 'christmas':
+    case 'boxingday':
+    case 'birthday_eve':
+    case 'birthday':
+      return `day_${rule}`
+    default:
+      return null
+  }
+}
+
+/**
+ * The name on the pill, or null for plain YES/NO. A worldwide day (and the
+ * birthday) takes our own name in the visitor's language, since the
+ * holiday data mostly has English only; any other day takes the timezone
+ * country's holiday name.
+ */
+export const pillName = (
+  rule: DayRule,
+  time: Time,
+  holidayName: string | null | undefined,
+  t: (key: string) => string
+): string | null => {
+  const key = dayNameKey(rule, time)
+  return key ? t(key) : (holidayName ?? null)
+}
 
 const keys = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, i) => `${prefix}${i}`)
@@ -40,6 +91,8 @@ export const RULE_REASON_KEYS: Record<DayRule, string[]> = {
     'reason_christmas_7',
     'reason_christmas_8'
   ],
+  boxingday: keys('reason_boxingday_', 6),
+  easter: keys('reason_easter_', 6),
   newyear: keys('reason_newyear_', 4),
   holiday: keys('reason_holiday_', 6),
   // Where the weekend isn't Saturday–Sunday, the Friday and weekend pools
@@ -77,6 +130,8 @@ export const buildReasons = (t: (key: string) => string) => {
     REASONS_FOR_WEEKEND: translate('weekend'),
     REASONS_FOR_DAY_BEFORE_CHRISTMAS: translate('christmas_eve'),
     REASONS_FOR_CHRISTMAS: translate('christmas'),
+    REASONS_FOR_BOXING_DAY: translate('boxingday'),
+    REASONS_FOR_EASTER: translate('easter'),
     REASONS_NEW_YEAR: translate('newyear'),
     REASONS_FOR_HOLIDAY: translate('holiday'),
     REASONS_FOR_WEEKEND_EVE: translate('weekend_eve'),

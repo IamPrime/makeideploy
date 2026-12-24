@@ -59,10 +59,25 @@ describe('Time class', () => {
     expect(sundayTime.naWeekend()).toBe(true)
   })
 
-  it('naChristmasEve', () => {
-    mockDate('2024-12-24T17:00:00') // December 24th, 2024, 17:00 (5 PM)
+  it('naChristmasEve, all day', () => {
+    mockDate('2024-12-24T09:00:00') // December 24th, 2024, 9 AM
     const time = new Time('UTC')
     expect(time.naChristmasEve()).toBe(true)
+  })
+
+  it('daysFromEaster finds Easter Sunday across years', () => {
+    // Western Easter: 5 Apr 2026, 28 Mar 2027, 16 Apr 2028, 21 Apr 2030.
+    for (const date of ['2026-04-05', '2027-03-28', '2028-04-16', '2030-04-21'])
+      expect(new Time('UTC', date).daysFromEaster()).toBe(0)
+    expect(new Time('UTC', '2026-04-03').naEaster()).toBe(true) // Good Friday
+    expect(new Time('UTC', '2026-04-07').naEaster()).toBe(false)
+  })
+
+  it('naBoxingDay', () => {
+    mockDate('2024-12-26T09:00:00') // December 26th, 2024, 9 AM
+    const time = new Time('UTC')
+    expect(time.naBoxingDay()).toBe(true)
+    expect(time.naHolidays()).toBe(true)
   })
 
   it('naChristmas', () => {

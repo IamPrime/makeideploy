@@ -1,7 +1,7 @@
 import React from 'react'
-import Time from '../helpers/time'
+import Time, { dayLabel } from '../helpers/time'
 import Share from './share'
-import { DayRule } from '../helpers/reasons'
+import { DayRule, dayNameKey, pillName } from '../helpers/reasons'
 import type { Holiday } from '../helpers/constants'
 import {
   isDefaultWeekend,
@@ -19,6 +19,9 @@ interface IWidget {
   timezone: string
   // A ?tz= that isn't a timezone; the page says which zone it shows instead.
   unknownZone: string | null
+  // A ?date= preview (YYYY-MM-DD), and a ?date= that isn't a day.
+  previewDate: string | null
+  unknownDate: string | null
   onUseTimezone: (timezone: string) => void
   onNewReason: () => void
 }
@@ -41,18 +44,11 @@ const sameWallClock = (a: string, b: string) => {
   }
 }
 
-// The worldwide days that name themselves in the pill, for every timezone.
-const NAMED_RULES: DayRule[] = ['christmas', 'newyear']
-
 // "Fri–Sat", "Thu–Fri", "Fri, Sun": the zone's weekend in the page's
-// language. Naijá uses the English day names its labels already use.
-const weekendLabel = (weekend: number[], locale: string) => {
-  const fmt = new Intl.DateTimeFormat(locale === 'pcm' ? 'en' : locale, {
-    weekday: 'short',
-    timeZone: 'UTC'
-  })
-  // 4 Jan 2026 is a Sunday, so 4 + n is weekday n.
-  const name = (day: number) => fmt.format(new Date(Date.UTC(2026, 0, 4 + day)))
+// language, from the locale's own day names (see dayLabel: the browser's
+// would differ from the server's in some languages).
+const weekendLabel = (weekend: number[], t: (key: string) => string) => {
+  const name = (day: number) => t(`weekday_${day}`)
   const days = weekendInWeekOrder(weekend)
   const consecutive = days.length === 2 && (days[0] + 1) % 7 === days[1]
   return days.map(name).join(consecutive ? '–' : ', ')
@@ -73,6 +69,13 @@ const graphemes = (word: string): number => {
 // none of the seven languages has a browser hyphenation dictionary.
 const longestWord = (text: string): number =>
   Math.max(1, ...text.split(/\s+/).map(graphemes))
+
+// The dot between the why-line's parts; decoration, so screen readers skip it.
+const whySep = (
+  <span className="why-sep" aria-hidden="true">
+    ·
+  </span>
+)
 
 // Emoji (with their joiners and variation selectors) in a reason.
 const EMOJI = new RegExp(
@@ -101,18 +104,20 @@ const Widget = (props: IWidget) => {
   const weekend = weekendFor(props.timezone)
   const weekendNote = isDefaultWeekend(weekend)
     ? null
-    : t('weekend_days', { days: weekendLabel(weekend, locale) })
+    : t('weekend_days', { days: weekendLabel(weekend, t) })
 
-  // On a holiday the pill names the day instead of saying YES/NO; the page
-  // colour still carries the answer (red when it's a day off). Screen
-  // readers hear the answer first, since the name alone doesn't say it.
+  // On a holiday the pill names the day instead of saying YES/NO, with a
+  // tick or cross; the page stays green on a yes day. Screen readers hear
+  // the answer first, since the name alone doesn't say it.
   const verdict = t(props.deploy ? 'verdict_yes' : 'verdict_no')
-  const observance = !!props.holiday && !props.holiday.dayOff
-  const dayName = props.holiday
-    ? props.holiday.name
-    : NAMED_RULES.includes(props.rule)
-      ? t(`rule_${props.rule}`)
-      : null
+  // A day we name ourselves (Christmas Eve, Easter, ...) is decided by our
+  // own rule, even where the country's data calls it an observance, so it
+  // never says "no be holiday" beside a cross.
+  const observance =
+    !!props.holiday &&
+    !props.holiday.dayOff &&
+    !dayNameKey(props.rule, props.now)
+  const dayName = pillName(props.rule, props.now, props.holiday?.name, t)
 
   // The visitor's own timezone, read after mount (the server can't know it).
   // It only decides whether to offer "Use <city> time"; the answer keeps
@@ -237,41 +242,57 @@ const Widget = (props: IWidget) => {
             })}
           </span>
         )}
+        {/* A ?date= preview says which day it answers for, with the way
+            back to today; a ?date= that isn't a day says so. */}
+        {props.unknownDate && (
+          <span className="tz-unknown" role="status">
+            {t('date_unknown', { date: props.unknownDate })}
+          </span>
+        )}
+        {props.previewDate && (
+          <span className="date-preview">
+            {t('date_preview', { date: dayLabel(props.previewDate, t) })}{' '}
+            <a
+              className="tz-link"
+              href={`/?tz=${encodeURIComponent(props.timezone)}${
+                locale === 'pcm' ? '' : `&lng=${encodeURIComponent(locale)}`
+              }`}
+            >
+              {t('date_today')}
+            </a>
+          </span>
+        )}
         {/* An observance (Valentine's Day, Tax Day, ...) isn't a day off, so
             it names the day instead of "Work day, before 4pm". If another
             rule is deciding (weekend, after 4pm), that stays beside it so a
             red page still says why. */}
-        {observance && (
-          <>
-            <span>{t('rule_observance')}</span>
-            {props.rule !== 'deploy' && (
-              <span className="why-sep" aria-hidden="true">
-                ·
-              </span>
-            )}
-          </>
-        )}
+        {observance && <span>{t('rule_observance')}</span>}
+        {/* Each "·" travels with the part after it, so a wrapped line never
+            ends on a dot. */}
         {!(observance && props.rule === 'deploy') && (
-          <span>{t(`rule_${props.rule}`)}</span>
+          <span className="why-part">
+            {observance && whySep}
+            {/* Easter's line names the day, as the pill does ("Na Good
+                Friday"). */}
+            <span>{t(`rule_${props.rule}`, { day: dayName ?? '' })}</span>
+          </span>
         )}
-        <span className="why-sep" aria-hidden="true">
-          ·
+        <span className="why-part">
+          {whySep}
+          <button
+            type="button"
+            className="tz-link"
+            onClick={focusTimezonePicker}
+            aria-label={`${t('timezone_label')}: ${placeName(props.timezone)}`}
+          >
+            {placeName(props.timezone)}
+          </button>
         </span>
-        <button
-          type="button"
-          className="tz-link"
-          onClick={focusTimezonePicker}
-          aria-label={`${t('timezone_label')}: ${placeName(props.timezone)}`}
-        >
-          {placeName(props.timezone)}
-        </button>
         {weekendNote && (
-          <>
-            <span className="why-sep" aria-hidden="true">
-              ·
-            </span>
+          <span className="why-part">
+            {whySep}
             <span>{weekendNote}</span>
-          </>
+          </span>
         )}
         {offerLocalZone && (
           <button
@@ -299,12 +320,29 @@ const Widget = (props: IWidget) => {
           </span>
           <span className="hint-touch">{t('tap_hint')}</span>
         </button>
+        {/* Prime's birthday only: Ko-fi's own button, served from here so
+            visitors' browsers don't contact Ko-fi until they click. */}
+        {props.rule === 'birthday' && (
+          <a
+            className="kofi"
+            href="https://ko-fi.com/iamprimus"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('kofi_label')}
+          >
+            {/* 4.7 KB and below the answer, never the page's largest paint,
+                so next/image would add nothing. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/kofi.png" width={143} height={36} alt="" />
+          </a>
+        )}
       </div>
       <Share
         verdict={dayName ? `${verdict} (${dayName})` : verdict}
         reason={props.reason}
         reasonKey={props.reasonKey}
         timezone={props.now.timezone}
+        date={props.previewDate}
       />
     </main>
   )

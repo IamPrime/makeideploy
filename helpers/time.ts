@@ -8,7 +8,9 @@ export default class Time {
   constructor(timezone: string | null = null, customDate?: string) {
     this.timezone = timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
     if (customDate) {
-      const utcDate = new Date(customDate + 'T00:00:00Z')
+      // Noon, not midnight: a preview shows the day as it mostly is (31 Dec is
+      // still a yes at noon; the 16:00 cutoff comes later).
+      const utcDate = new Date(customDate + 'T12:00:00Z')
       const offset = utcDate.getTimezoneOffset() * 60 * 1000
       this.customDate = new Date(utcDate.getTime() + offset)
     } else {
@@ -175,7 +177,7 @@ export default class Time {
    */
   naChristmasEve(): boolean {
     const d = this.getDate()
-    return d.getMonth() === 11 && d.getDate() === 24 && d.getHours() >= 16
+    return d.getMonth() === 11 && d.getDate() === 24
   }
 
   /**
@@ -188,6 +190,15 @@ export default class Time {
   }
 
   /**
+   * Today na Boxing Day (Dec 26)?
+   * @returns boolean
+   */
+  naBoxingDay(): boolean {
+    const d = this.getDate()
+    return d.getMonth() === 11 && d.getDate() === 26
+  }
+
+  /**
    * We dey New Year's eve or New Year?
    * @returns boolean
    */
@@ -197,6 +208,41 @@ export default class Time {
       (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 16) ||
       (d.getMonth() === 0 && d.getDate() === 1)
     )
+  }
+
+  /**
+   * Days from (Western) Easter Sunday this year: -2 on Good Friday, 1 on
+   * Easter Monday. Gregorian computus (Meeus/Jones/Butcher).
+   * @returns number
+   */
+  daysFromEaster(): number {
+    const d = this.getDate()
+    const y = d.getFullYear()
+    const a = y % 19
+    const b = Math.floor(y / 100)
+    const c = y % 100
+    const h =
+      (19 * a +
+        b -
+        Math.floor(b / 4) -
+        Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) +
+        15) %
+      30
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7
+    const m = Math.floor((a + 11 * h + 22 * l) / 451)
+    const month = Math.floor((h + l - 7 * m + 114) / 31) - 1
+    const day = ((h + l - 7 * m + 114) % 31) + 1
+    const today = Date.UTC(y, d.getMonth(), d.getDate())
+    return Math.round((today - Date.UTC(y, month, day)) / 86400000)
+  }
+
+  /**
+   * Good Friday to Easter Monday?
+   * @returns boolean
+   */
+  naEaster(): boolean {
+    const n = this.daysFromEaster()
+    return n >= -2 && n <= 1
   }
 
   /**
@@ -222,8 +268,35 @@ export default class Time {
    * @returns boolean
    */
   naHolidays(): boolean {
-    return this.naChristmasEve() || this.naChristmas() || this.naNewYear()
+    return (
+      this.naChristmasEve() ||
+      this.naChristmas() ||
+      this.naBoxingDay() ||
+      this.naNewYear() ||
+      this.naEaster()
+    )
   }
+}
+
+// A ?date= preview day: a real YYYY-MM-DD, else null (the live clock).
+export const previewDateOf = (value?: string): string | null => {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null
+  // Rejects days that don't exist (2026-02-30), which Date rolls over.
+  const day = new Date(value + 'T00:00:00Z')
+  return !isNaN(day.getTime()) && day.toISOString().startsWith(value)
+    ? value
+    : null
+}
+
+// "Fri 26 Mar 2027": a YYYY-MM-DD day in the page's language, from the
+// locale's own names (weekday_0..6, month_0..11). The browser's date
+// formatting can't be used: Node and browsers disagree for Yorùbá, Hausa,
+// Zulu and Igbo, which broke hydration.
+export const dayLabel = (date: string, t: (key: string) => string) => {
+  const day = new Date(`${date}T00:00:00Z`)
+  return `${t(`weekday_${day.getUTCDay()}`)} ${day.getUTCDate()} ${t(
+    `month_${day.getUTCMonth()}`
+  )} ${day.getUTCFullYear()}`
 }
 
 // Where the page's timezone came from (see resolveTimezone).

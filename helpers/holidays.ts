@@ -1,4 +1,4 @@
-// Regional holidays: which country a timezone belongs to, and whether today
+// Public holidays: which country a timezone belongs to, and whether today
 // is a holiday there. Server only: the rules engine needs moment-timezone
 // and lunar maths (for Eid and Mawlid), too heavy to send to browsers. The
 // page gets the result as a prop.
@@ -24,53 +24,10 @@ type DataHoliday = {
 const parser = require('date-holidays-parser')
 const Holidays = parser.default ?? parser
 
-const COUNTRIES = Object.keys(data.holidays)
-
-// Timezone -> country. Built from each country's zone list, then corrected:
-// Dar es Salaam and Addis Ababa are aliases of Nairobi time, so the data
-// lists Nairobi for Tanzania and Ethiopia too. Each named city maps to its
-// own country, and Nairobi stays Kenya's.
-const ZONE_COUNTRY: Record<string, string> = {}
-for (const country of COUNTRIES) {
-  const zones: string[] = (data.holidays as any)[country].zones || []
-  for (const zone of zones) ZONE_COUNTRY[zone] ??= country
-}
-// The data files the US Virgin Islands under Port of Spain, which is
-// Trinidad's clock; the islands' own zone is St Thomas (below).
-delete ZONE_COUNTRY['America/Port_of_Spain']
-Object.assign(ZONE_COUNTRY, {
-  'Africa/Nairobi': 'KE',
-  'Africa/Dar_es_Salaam': 'TZ',
-  'Africa/Addis_Ababa': 'ET',
-  'Europe/Belfast': 'GB',
-  GB: 'GB',
-  'GB-Eire': 'GB',
-
-  // The US spans many zones. The data lists the 29 main ones; the picker
-  // also offers their old alternative names, which must count too.
-  'America/Indianapolis': 'US',
-  'America/Fort_Wayne': 'US',
-  'America/Knox_IN': 'US',
-  'America/Louisville': 'US',
-  'America/Atka': 'US',
-  'America/Shiprock': 'US',
-  Navajo: 'US',
-  // Territories with their own calendar: the federal holidays plus their
-  // own (Puerto Rico's Constitution Day, Guam's Liberation Day, ...).
-  'America/Puerto_Rico': 'PR',
-  'America/St_Thomas': 'VI',
-  'America/Virgin': 'VI',
-  'Pacific/Guam': 'GU',
-  'Pacific/Pago_Pago': 'AS',
-  'Pacific/Samoa': 'AS',
-  'US/Samoa': 'AS',
-  // The rest keep the federal holidays: the Northern Mariana Islands (no
-  // data of their own yet) and the minor outlying islands.
-  'Pacific/Saipan': 'US',
-  'Pacific/Midway': 'US',
-  'Pacific/Johnston': 'US',
-  'Pacific/Wake': 'US'
-})
+// Timezone -> country, built with the data (see scripts/build-holidays.mjs):
+// each zone's own country from tzdata, with shared clocks (Lagos is also
+// Benin's) going to the city's country.
+const ZONE_COUNTRY: Record<string, string> = data.zones
 
 export function countryForZone(timezone: string): string | null {
   if (ZONE_COUNTRY[timezone]) return ZONE_COUNTRY[timezone]
@@ -88,9 +45,10 @@ const engine = (country: string) =>
 const yearCache: Record<string, DataHoliday[]> = {}
 
 /**
- * Today's holiday in the selected timezone's country, if any. UTC and zones
- * outside the covered countries get none: the worldwide days (Christmas,
- * New Year) are handled by the day rules for everyone.
+ * Today's holiday in the selected timezone's country, if any. UTC, the
+ * generic zones (CET, Etc/GMT+1) and the few countries without data get
+ * none: the worldwide days (Christmas Eve to Boxing Day, New Year) are
+ * handled by the day rules for everyone.
  *
  * A public or bank holiday is a day off (the answer turns to NO). An
  * observance (Valentine's Day, Halloween, ...) only names the day.

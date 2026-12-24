@@ -6,6 +6,8 @@ interface IShare {
   reason: string
   reasonKey: string
   timezone: string
+  // A ?date= preview: the link shares that day, not this moment.
+  date: string | null
 }
 
 // A quiet round button pinned to the bottom-right corner. It shares the
@@ -17,7 +19,7 @@ interface IShare {
 // name (1.1.1, 4.1.2), the icon is drawn in the page's text colour (1.4.11),
 // and the target is 48px (2.5.8). The title gives sighted mouse users the
 // same name on hover.
-const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
+const Share = ({ verdict, reason, reasonKey, timezone, date }: IShare) => {
   const { t, locale } = React.useContext(I18nContext)
   // What the bubble says: the link was copied, or copying failed and here's
   // a post to share instead (kept up longer, since it holds a link to tap).
@@ -34,15 +36,37 @@ const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
     return () => window.clearTimeout(timer)
   }, [status])
 
+  // The share panel can take a second or two to appear (on Windows it is a
+  // separate app starting up). Until it does, a ring spins on the button;
+  // the page losing focus to the panel stops it. Until the share ends the
+  // button is dimmed and ignores clicks: the browser rejects a second share
+  // while one is open, which used to fall through to copying the link.
+  const sharing = React.useRef(false)
+  const [blocked, setBlocked] = React.useState(false)
+  const [busy, setBusy] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!busy) return
+    const opened = () => setBusy(false)
+    window.addEventListener('blur', opened)
+    return () => window.removeEventListener('blur', opened)
+  }, [busy])
+
   const onShare = async () => {
     // `at` and `r` freeze the preview image on this moment and this reason;
-    // whoever opens the link still sees the live answer for the timezone.
+    // whoever opens the link still sees the live answer for the timezone. A
+    // previewed day travels too, so the link and its card show that day.
+    const when = `${date ? `date=${date}&` : ''}at=${Date.now()}`
     const url = `${window.location.origin}/?lng=${encodeURIComponent(
       locale
-    )}&tz=${encodeURIComponent(timezone)}&at=${Date.now()}&r=${encodeURIComponent(reasonKey)}`
+    )}&tz=${encodeURIComponent(timezone)}&${when}&r=${encodeURIComponent(reasonKey)}`
     const text = `${t('tagline')} ${verdict}. ${reason}`
 
     if (typeof navigator.share === 'function') {
+      if (sharing.current) return
+      sharing.current = true
+      setBlocked(true)
+      setBusy(true)
       try {
         await navigator.share({ title: t('title'), text, url })
         return
@@ -50,6 +74,10 @@ const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
         // The visitor closed the sheet: nothing to do.
         if ((error as DOMException)?.name === 'AbortError') return
         // Any other failure falls through to copying the link.
+      } finally {
+        sharing.current = false
+        setBlocked(false)
+        setBusy(false)
       }
     }
 
@@ -81,6 +109,8 @@ const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
         }
         role="status"
       >
+        {/* Heard, not seen: the spinning ring is the visible cue. */}
+        {!status && busy && t('share_opening')}
         {status?.kind === 'copied' && t('share_copied')}
         {status?.kind === 'failed' && (
           <>
@@ -95,6 +125,8 @@ const Share = ({ verdict, reason, reasonKey, timezone }: IShare) => {
         type="button"
         className="share-fab"
         onClick={onShare}
+        aria-busy={busy}
+        aria-disabled={blocked}
         aria-label={label}
         title={label}
       >

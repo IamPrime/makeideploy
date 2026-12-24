@@ -1,4 +1,5 @@
-import Time, { resolveTimezone } from '../helpers/time'
+import Time, { dayLabel, previewDateOf, resolveTimezone } from '../helpers/time'
+import yo from '../locales/yo.json'
 
 describe('Time Class', () => {
   test('should correctly identify timezone existence', () => {
@@ -36,9 +37,9 @@ describe('Time Class', () => {
     expect(time.timezone).toBe(initialTimezone)
   })
 
-  it('should return the custom date if set', () => {
+  it('should return the custom date, at noon, if set', () => {
     const customDate = '2023-01-01'
-    const utcDate = new Date(customDate + 'T00:00:00Z')
+    const utcDate = new Date(customDate + 'T12:00:00Z')
     const offset = utcDate.getTimezoneOffset() * 60 * 1000
     const expectedDate = new Date(utcDate.getTime() + offset)
     const time = new Time(null, customDate)
@@ -117,5 +118,21 @@ describe('resolveTimezone', () => {
     expect(resolveTimezone('x'.repeat(200), undefined).unknownTz).toHaveLength(
       64
     )
+  })
+})
+
+describe('previewDateOf', () => {
+  it('takes a real YYYY-MM-DD and nothing else', () => {
+    expect(previewDateOf('2026-12-25')).toBe('2026-12-25')
+    expect(previewDateOf('2026-02-30')).toBeNull()
+    expect(previewDateOf('christmas')).toBeNull()
+    expect(previewDateOf(undefined)).toBeNull()
+  })
+})
+
+describe('dayLabel', () => {
+  it("writes the day from the locale's own names, the same everywhere", () => {
+    const t = (key: string) => (yo as Record<string, string>)[key]
+    expect(dayLabel('2027-03-26', t)).toBe('Ẹtì 26 Ẹrẹ̀nà 2027')
   })
 })

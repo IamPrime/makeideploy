@@ -43,5 +43,5 @@ jobs:
             - `helpers/holidays-data.json` regenerated with `node scripts/build-holidays.mjs`
             - Tests pass
 
-            Check the date-holidays changelog for the covered countries (NG, KE, TZ, ZA, ET, US, GB, PR, VI, GU, AS), then merge. The fix: prefix makes the next release a patch.
+            Check the date-holidays changelog, and the build log for any new shared timezone to add to BY_CITY in scripts/build-holidays.mjs, then merge. The fix: prefix makes the next release a patch.
           labels: dependencies

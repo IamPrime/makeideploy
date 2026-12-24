@@ -22,14 +22,40 @@ body {
   /* The two stages: the answer owns the whole page. Each set is measured
      against its own ground: text, secondary text (>=4.5:1) and borders
      (>=3:1). Keep in step with STAGE_COLORS in helpers/constants.ts. */
-  --yes-bg: #146c3a;     /* white 6.49:1 */
+  --yes-bg: #146c3a; /* white 6.49:1 */
   --yes-text: #ffffff;
-  --yes-muted: #c6efd5;  /* 5.16:1 */
-  --yes-line: #8fd6a9;   /* 3.82:1 */
-  --no-bg: #b4221b;      /* white 6.59:1 */
+  --yes-muted: #c6efd5; /* 5.16:1 */
+  --yes-line: #8fd6a9; /* 3.82:1 */
+  --no-bg: #b4221b; /* white 6.59:1 */
   --no-text: #ffffff;
-  --no-muted: #ffd6d0;   /* 4.95:1 */
-  --no-line: #ffb3a8;    /* 3.85:1 */
+  --no-muted: #ffd6d0; /* 4.95:1 */
+  --no-line: #ffb3a8; /* 3.85:1 */
+
+  /* Season stages (see seasonFor in helpers/constants.ts): a no colour
+     each and one shared yes green, generated with their contrast checked: text >= 7:1, secondary
+     text >= 5:1, borders >= 3:1, and the stage colour on the gold pill
+     >= 5:1, light and dark. */
+  --gold: #f4c95d;
+  --christmas-no-bg: #8f1d2c;
+  --christmas-no-text: #ffffff;
+  --christmas-no-muted: #e9d2d5;
+  --christmas-no-line: #cd99a0;
+  --season-yes-bg: #0d5a34;
+  --season-yes-text: #ffffff;
+  --season-yes-muted: #cfdfd7;
+  --season-yes-line: #93b7a5;
+  --newyear-no-bg: #141e3c;
+  --newyear-no-text: #ffffff;
+  --newyear-no-muted: #d0d2d8;
+  --newyear-no-line: #959aa7;
+  --easter-no-bg: #5b2a86;
+  --easter-no-text: #ffffff;
+  --easter-no-muted: #ded4e7;
+  --easter-no-line: #b59fc9;
+  --birthday-no-bg: #8c1a8a;
+  --birthday-no-text: #ffffff;
+  --birthday-no-muted: #eedded;
+  --birthday-no-line: #d0a1cf;
 }
 
 body.dark {
@@ -40,13 +66,35 @@ body.dark {
 
   /* Night stages: deeper grounds, tinted ink, same verdict. */
   --yes-bg: #0e4429;
-  --yes-text: #eafbf0;   /* 10.42:1 */
-  --yes-muted: #9fdcb5;  /* 7.13:1 */
-  --yes-line: #5fb883;   /* 4.62:1 */
+  --yes-text: #eafbf0; /* 10.42:1 */
+  --yes-muted: #9fdcb5; /* 7.13:1 */
+  --yes-line: #5fb883; /* 4.62:1 */
   --no-bg: #7a1712;
-  --no-text: #fff1ef;    /* 9.74:1 */
-  --no-muted: #ffb8ae;   /* 6.49:1 */
-  --no-line: #f0776b;    /* 3.86:1 */
+  --no-text: #fff1ef; /* 9.74:1 */
+  --no-muted: #ffb8ae; /* 6.49:1 */
+  --no-line: #f0776b; /* 3.86:1 */
+
+  --gold: #e8b84a;
+  --christmas-no-bg: #5a0f19;
+  --christmas-no-text: #f8f1f2;
+  --christmas-no-muted: #decfd1;
+  --christmas-no-line: #b59398;
+  --season-yes-bg: #0b3f25;
+  --season-yes-text: #f1f5f3;
+  --season-yes-muted: #ced9d3;
+  --season-yes-line: #91a99d;
+  --newyear-no-bg: #0a1126;
+  --newyear-no-text: #f1f2f3;
+  --newyear-no-muted: #cecfd4;
+  --newyear-no-line: #91949d;
+  --easter-no-bg: #3b1a58;
+  --easter-no-text: #f5f2f8;
+  --easter-no-muted: #d8d1de;
+  --easter-no-line: #a798b4;
+  --birthday-no-bg: #5c1159;
+  --birthday-no-text: #f8f1f8;
+  --birthday-no-muted: #e5d5e4;
+  --birthday-no-line: #ba99b9;
 }
 
 /* Colour roles. Set on body (not :root) so body.dark's paper applies; the
@@ -134,8 +182,14 @@ a:active {
 }
 
 .tagline {
-  font: 300 2rem/2.5rem SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font:
+    300 2rem/2.5rem SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
   color: var(--muted);
   text-transform: uppercase;
   padding: 14px 0 13px 0;
@@ -150,20 +204,31 @@ a:active {
   justify-content: center;
   gap: 0.8rem 1.6rem;
   margin-bottom: 2.4rem;
+  /* Keeps the pill off the screen edge on phones: it wraps instead. */
+  padding: 0 1.6rem;
 }
 
 .verdict {
-  font: 800 1.6rem/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  font:
+    800 1.6rem/1 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen-Sans,
+    Ubuntu,
+    Cantarell,
+    'Helvetica Neue',
+    sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.7rem 1.6rem 0.6rem;
   border-radius: 999px;
   /* A solid stamp in the page's ink, lettered in the stage colour: green on
-     green for yes, red on red for no. Same contrast as the page text. */
+     green for yes, red on red for no, and gold in a season (see --gold).
+     Same contrast as the page text. */
   color: var(--stage);
-  background: var(--text);
-  border: 2px solid var(--text);
+  background: var(--stamp, var(--text));
+  border: 2px solid var(--stamp, var(--text));
 }
 
 /* On a holiday the stamp carries the day's name, which can run long ("Feast
@@ -202,8 +267,16 @@ a:active {
     2.4rem,
     calc((100vw - 2 * var(--reason-pad)) / (var(--longest, 1) * 0.74))
   );
-  font: 900 min(clamp(min(4rem, 13vw), 13vw, 6rem), var(--fit))/1.05 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  font:
+    900 min(clamp(min(4rem, 13vw), 13vw, 6rem), var(--fit))/1.05 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen-Sans,
+    Ubuntu,
+    Cantarell,
+    'Helvetica Neue',
+    sans-serif;
   color: var(--text);
   text-transform: uppercase;
   hyphens: auto;
@@ -216,14 +289,26 @@ a:active {
   padding: 1.2rem 0 max(1.2rem, env(safe-area-inset-bottom));
   text-align: center;
   width: 100%;
-  font: 300 1.3rem/1.6 SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font:
+    300 1.3rem/1.6 SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
 }
 
 #reload {
   display: inline-block;
-  font: 300 1.5rem/1.5rem SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font:
+    300 1.5rem/1.5rem SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
   border: 0;
   background: transparent;
   text-decoration: none;
@@ -244,28 +329,34 @@ a:active {
   gap: 0.6rem 0.8rem;
   margin: 2.4rem auto 0;
   padding: 0 2rem;
-  font: 400 1.4rem/1.4 SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font:
+    400 1.4rem/1.4 SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
   color: var(--muted);
 }
 
 /* A ?tz= the page didn't know: its own line above the rule and the zone. */
-.tz-unknown {
+.tz-unknown,
+.date-preview {
   flex-basis: 100%;
   color: var(--text);
 }
 
-/* Phones wrap the why-line, and a "·" would dangle at the end or start of a
-   line. Drop the dots there and let a wider gap separate the parts, as the
-   footer does. The zone stays bold and underlined between the two quieter
-   notes, so the parts still read apart. */
-@media screen and (max-width: 640px) {
-  .reason-why .why-sep {
-    display: none;
-  }
-  .reason-why {
-    column-gap: 1.4rem;
-  }
+/* "Carry me go today" wraps whole, not mid-link. */
+.date-preview a {
+  white-space: nowrap;
+}
+
+/* A "·" and the part after it wrap as one, so a line never ends on a dot. */
+.why-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
 }
 
 .tz-link {
@@ -337,6 +428,21 @@ a:active {
   padding: 0 2rem;
 }
 
+/* Prime's birthday: Ko-fi's button beside the hint. */
+.kofi {
+  display: inline-flex;
+  border-radius: 10px;
+}
+
+.kofi img {
+  display: block;
+}
+
+.kofi:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
 /* Share: a quiet round button pinned to the bottom-right corner, clear of
    the home indicator and rounded screen corners. Outline and icon use the
    page's own ink, so it holds on white, dark and red without shouting. */
@@ -364,22 +470,66 @@ a:active {
   /* No drop shadow: grey haze muddies the coloured stage, and the ring
      (>=3:1 on every stage) already sets the button apart. */
   cursor: pointer;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
 }
 
 /* Hover only where a pointer can hover, so a tap doesn't leave the button
    stuck in its hover state. */
 @media (hover: hover) {
-  .share-fab:hover {
+  .share-fab:not([aria-disabled='true']):hover {
     background: var(--text);
     color: var(--bg);
   }
 }
 
+/* While a share is under way the button is dimmed and takes no clicks;
+   until the device's panel appears, a ring also spins round it, so the
+   click visibly registered. */
+.share-fab {
+  position: relative;
+}
+
+.share-fab[aria-disabled='true'] {
+  cursor: not-allowed;
+  border-color: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+
+.share-fab[aria-disabled='true'] svg {
+  opacity: 0.45;
+}
+
+.share-fab[aria-busy='true'] {
+  cursor: progress;
+}
+
+.share-fab[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--text);
+  animation: share-wait 0.8s linear infinite;
+}
+
+@keyframes share-wait {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 /* "Link copied" bubble, to the left of the button. */
 .share-toast {
-  font: 500 1.3rem/1.2 SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font:
+    500 1.3rem/1.2 SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
   white-space: nowrap;
   padding: 0.8rem 1.2rem;
   border-radius: 6px;
@@ -387,7 +537,9 @@ a:active {
   color: var(--bg);
   opacity: 0;
   transform: translateX(0.4rem);
-  transition: opacity 150ms ease-out, transform 150ms ease-out;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
   pointer-events: none;
 }
 
@@ -417,6 +569,10 @@ a:active {
   .share-toast {
     transition: none;
   }
+  .share-fab[aria-busy='true']::after {
+    animation: none;
+    border-color: var(--text);
+  }
 }
 
 /* On narrow screens the settings span the full width, so they must stay
@@ -429,7 +585,9 @@ a:active {
     padding-bottom: max(1.6rem, env(safe-area-inset-bottom));
   }
   .meta:has(.footer-dev[open]) {
-    padding-bottom: calc(48px + max(1.6rem, env(safe-area-inset-bottom)) + 0.8rem);
+    padding-bottom: calc(
+      48px + max(1.6rem, env(safe-area-inset-bottom)) + 0.8rem
+    );
   }
   .footer-dev {
     margin-bottom: 0;
@@ -628,15 +786,29 @@ ul.footer-list select.language-select {
 
 @media (min-width: 800px) {
   .tagline {
-    font: 300 3rem/2.8rem SFMono-Regular, Menlo, Monaco, Consolas,
-      'Liberation Mono', 'Courier New', monospace;
+    font:
+      300 3rem/2.8rem SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      'Liberation Mono',
+      'Courier New',
+      monospace;
   }
   .verdict {
     font-size: 2rem;
   }
   #text {
-    font: 900 min(9rem, 13vw, var(--fit))/0.95 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-      Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+    font:
+      900 min(9rem, 13vw, var(--fit))/0.95 -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      Oxygen-Sans,
+      Ubuntu,
+      Cantarell,
+      'Helvetica Neue',
+      sans-serif;
   }
 }
 
@@ -750,8 +922,62 @@ ul.footer-list select.language-select {
   --btn-border: var(--no-line);
 }
 
+.stage-christmas-no {
+  --stage: var(--christmas-no-bg);
+  --text: var(--christmas-no-text);
+  --muted: var(--christmas-no-muted);
+  --btn-border: var(--christmas-no-line);
+  --stamp: var(--gold);
+}
+
+/* Every season's yes is one green, deeper than the everyday one so the
+   gold pill keeps 5:1: green still means go, and only the no days take the
+   season's colour. */
+.stage-christmas-yes,
+.stage-newyear-yes,
+.stage-easter-yes,
+.stage-birthday-yes {
+  --stage: var(--season-yes-bg);
+  --text: var(--season-yes-text);
+  --muted: var(--season-yes-muted);
+  --btn-border: var(--season-yes-line);
+  --stamp: var(--gold);
+}
+
+.stage-newyear-no {
+  --stage: var(--newyear-no-bg);
+  --text: var(--newyear-no-text);
+  --muted: var(--newyear-no-muted);
+  --btn-border: var(--newyear-no-line);
+  --stamp: var(--gold);
+}
+
+.stage-easter-no {
+  --stage: var(--easter-no-bg);
+  --text: var(--easter-no-text);
+  --muted: var(--easter-no-muted);
+  --btn-border: var(--easter-no-line);
+  --stamp: var(--gold);
+}
+
+.stage-birthday-no {
+  --stage: var(--birthday-no-bg);
+  --text: var(--birthday-no-text);
+  --muted: var(--birthday-no-muted);
+  --btn-border: var(--birthday-no-line);
+  --stamp: var(--gold);
+}
+
 .stage-yes,
-.stage-no {
+.stage-no,
+.stage-christmas-no,
+.stage-christmas-yes,
+.stage-newyear-no,
+.stage-newyear-yes,
+.stage-easter-no,
+.stage-easter-yes,
+.stage-birthday-no,
+.stage-birthday-yes {
   --bg: var(--stage);
   background-color: var(--stage);
   color: var(--text);
@@ -767,8 +993,225 @@ body:has(.stage-no) {
   background: var(--no-bg);
 }
 
-/* Chrome install dialog: a short numbered how-to in the page theme's ink.
-   Centred card on wide screens, a bottom sheet on phones (thumb reach). */
+body:has(.stage-christmas-no) {
+  background: var(--christmas-no-bg);
+}
+
+body:has(.stage-christmas-yes),
+body:has(.stage-newyear-yes),
+body:has(.stage-easter-yes),
+body:has(.stage-birthday-yes) {
+  background: var(--season-yes-bg);
+}
+
+body:has(.stage-newyear-no) {
+  background: var(--newyear-no-bg);
+}
+
+body:has(.stage-easter-no) {
+  background: var(--easter-no-bg);
+}
+
+body:has(.stage-birthday-no) {
+  background: var(--birthday-no-bg);
+}
+
+/* Season decoration, behind the content: isolation keeps the negative
+   z-index inside the wrapper, above its background. Purely decorative and
+   pointer-transparent; it holds still for reduced motion. */
+.stage-christmas-no,
+.stage-christmas-yes,
+.stage-newyear-no,
+.stage-newyear-yes,
+.stage-easter-no,
+.stage-easter-yes,
+.stage-birthday-no,
+.stage-birthday-yes {
+  isolation: isolate;
+}
+
+.stage-christmas-no::before,
+.stage-christmas-no::after,
+.stage-christmas-yes::before,
+.stage-christmas-yes::after,
+.stage-newyear-no::before,
+.stage-newyear-no::after,
+.stage-newyear-yes::before,
+.stage-newyear-yes::after,
+.stage-easter-no::before,
+.stage-easter-no::after,
+.stage-easter-yes::before,
+.stage-easter-yes::after,
+.stage-birthday-no::before,
+.stage-birthday-no::after,
+.stage-birthday-yes::before,
+.stage-birthday-yes::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* December: snow. Two layers of flakes scattered unevenly on tiles wider
+   than a desktop screen (so no rows or columns show), each taller than the
+   screen and sliding down by exactly one tile, so the loop has no seam. The
+   near layer is bigger and faster. */
+.stage-christmas-no::before,
+.stage-christmas-yes::before {
+  content: '';
+  top: -480px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='480' fill='%23fff'%3E%3Ccircle cx='417' cy='327' r='2.0'/%3E%3Ccircle cx='1092' cy='403' r='2.3'/%3E%3Ccircle cx='301' cy='114' r='2.4'/%3E%3Ccircle cx='1172' cy='67' r='1.9'/%3E%3Ccircle cx='850' cy='106' r='2.3'/%3E%3Ccircle cx='474' cy='208' r='2.0'/%3E%3Ccircle cx='1336' cy='291' r='2.1'/%3E%3Ccircle cx='29' cy='135' r='1.9'/%3E%3Ccircle cx='239' cy='414' r='2.4'/%3E%3Ccircle cx='1292' cy='383' r='1.9'/%3E%3Ccircle cx='1514' cy='377' r='2.5'/%3E%3Ccircle cx='414' cy='404' r='1.8'/%3E%3Ccircle cx='779' cy='359' r='2.2'/%3E%3Ccircle cx='902' cy='207' r='2.4'/%3E%3Ccircle cx='584' cy='207' r='2.2'/%3E%3Ccircle cx='504' cy='61' r='1.9'/%3E%3Ccircle cx='1571' cy='329' r='1.6'/%3E%3Ccircle cx='886' cy='356' r='2.0'/%3E%3Ccircle cx='220' cy='323' r='1.9'/%3E%3Ccircle cx='710' cy='89' r='2.3'/%3E%3Ccircle cx='328' cy='251' r='2.3'/%3E%3Ccircle cx='214' cy='236' r='2.5'/%3E%3Ccircle cx='380' cy='116' r='1.9'/%3E%3Ccircle cx='122' cy='311' r='1.9'/%3E%3Ccircle cx='1520' cy='188' r='2.1'/%3E%3Ccircle cx='75' cy='72' r='2.2'/%3E%3Ccircle cx='1021' cy='81' r='1.6'/%3E%3Ccircle cx='663' cy='412' r='1.7'/%3E%3Ccircle cx='1413' cy='382' r='1.6'/%3E%3Ccircle cx='328' cy='406' r='1.8'/%3E%3Ccircle cx='601' cy='341' r='1.8'/%3E%3Ccircle cx='964' cy='344' r='2.5'/%3E%3Ccircle cx='928' cy='283' r='1.7'/%3E%3Ccircle cx='548' cy='144' r='2.4'/%3E%3Ccircle cx='184' cy='112' r='1.8'/%3E%3Ccircle cx='68' cy='212' r='1.7'/%3E%3Ccircle cx='11' cy='473' r='2.5'/%3E%3Ccircle cx='795' cy='460' r='1.6'/%3E%3Ccircle cx='826' cy='228' r='1.6'/%3E%3Ccircle cx='1069' cy='145' r='1.6'/%3E%3Ccircle cx='1354' cy='127' r='1.6'/%3E%3Ccircle cx='958' cy='8' r='1.9'/%3E%3Ccircle cx='1377' cy='58' r='1.7'/%3E%3Ccircle cx='1398' cy='469' r='1.7'/%3E%3Ccircle cx='518' cy='424' r='1.5'/%3E%3Ccircle cx='767' cy='180' r='2.2'/%3E%3Ccircle cx='706' cy='274' r='1.5'/%3E%3Ccircle cx='1588' cy='227' r='1.7'/%3E%3Ccircle cx='721' cy='8' r='2.1'/%3E%3Ccircle cx='1361' cy='201' r='2.4'/%3E%3Ccircle cx='60' cy='390' r='2.2'/%3E%3Ccircle cx='1529' cy='16' r='2.2'/%3E%3Ccircle cx='1476' cy='126' r='2.2'/%3E%3Ccircle cx='1213' cy='165' r='2.3'/%3E%3Ccircle cx='356' cy='30' r='2.4'/%3E%3Ccircle cx='1119' cy='206' r='1.7'/%3E%3Ccircle cx='165' cy='434' r='1.6'/%3E%3Ccircle cx='1151' cy='318' r='2.1'/%3E%3Ccircle cx='944' cy='126' r='2.0'/%3E%3Ccircle cx='1025' cy='292' r='2.0'/%3E%3C/svg%3E")
+    0 0 / 1600px 480px;
+  opacity: 0.5;
+  animation: snow-far 36s linear infinite;
+}
+
+.stage-christmas-no::after,
+.stage-christmas-yes::after {
+  content: '';
+  top: -740px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1700' height='740' fill='%23fff'%3E%3Ccircle cx='1326' cy='133' r='2.6'/%3E%3Ccircle cx='1198' cy='316' r='3.6'/%3E%3Ccircle cx='718' cy='184' r='2.9'/%3E%3Ccircle cx='481' cy='427' r='2.7'/%3E%3Ccircle cx='941' cy='666' r='3.8'/%3E%3Ccircle cx='170' cy='481' r='3.2'/%3E%3Ccircle cx='277' cy='630' r='2.9'/%3E%3Ccircle cx='1635' cy='191' r='3.3'/%3E%3Ccircle cx='522' cy='81' r='2.6'/%3E%3Ccircle cx='715' cy='523' r='3.1'/%3E%3Ccircle cx='400' cy='247' r='3.5'/%3E%3Ccircle cx='1503' cy='70' r='3.8'/%3E%3Ccircle cx='1387' cy='332' r='2.7'/%3E%3Ccircle cx='8' cy='385' r='3.8'/%3E%3Ccircle cx='1069' cy='693' r='2.7'/%3E%3Ccircle cx='1052' cy='280' r='2.8'/%3E%3Ccircle cx='40' cy='581' r='3.0'/%3E%3Ccircle cx='580' cy='318' r='2.8'/%3E%3Ccircle cx='1009' cy='412' r='2.6'/%3E%3Ccircle cx='1226' cy='547' r='3.5'/%3E%3Ccircle cx='1510' cy='412' r='3.1'/%3E%3Ccircle cx='943' cy='143' r='2.8'/%3E%3Ccircle cx='78' cy='261' r='3.3'/%3E%3Ccircle cx='720' cy='34' r='2.7'/%3E%3Ccircle cx='151' cy='712' r='3.5'/%3E%3Ccircle cx='1352' cy='471' r='3.9'/%3E%3Ccircle cx='1222' cy='19' r='3.2'/%3E%3Ccircle cx='1080' cy='134' r='3.1'/%3E%3Ccircle cx='242' cy='181' r='3.1'/%3E%3Ccircle cx='303' cy='421' r='3.0'/%3E%3Ccircle cx='580' cy='543' r='3.1'/%3E%3Ccircle cx='426' cy='637' r='2.8'/%3E%3Ccircle cx='1408' cy='619' r='2.9'/%3E%3Ccircle cx='1605' cy='712' r='3.5'/%3E%3C/svg%3E")
+    0 0 / 1700px 740px;
+  opacity: 0.7;
+  animation: snow-near 22s linear infinite;
+}
+
+@keyframes snow-far {
+  to {
+    transform: translateY(480px);
+  }
+}
+
+@keyframes snow-near {
+  to {
+    transform: translateY(740px);
+  }
+}
+
+/* New Year: a faint gold starfield, and a burst of confetti that falls once
+   on load and fades. */
+.stage-newyear-no::before,
+.stage-newyear-yes::before {
+  content: '';
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--gold) 2.5px, transparent 3px),
+    radial-gradient(circle at 28% 72%, #fff 1.5px, transparent 2px),
+    radial-gradient(circle at 47% 9%, var(--gold) 2px, transparent 2.5px),
+    radial-gradient(circle at 66% 62%, #fff 1.5px, transparent 2px),
+    radial-gradient(circle at 83% 24%, var(--gold) 3px, transparent 3.5px),
+    radial-gradient(circle at 91% 83%, #fff 2px, transparent 2.5px),
+    radial-gradient(circle at 7% 88%, var(--gold) 2px, transparent 2.5px),
+    radial-gradient(circle at 38% 92%, var(--gold) 1.5px, transparent 2px),
+    radial-gradient(circle at 74% 6%, #fff 1.5px, transparent 2px);
+  opacity: 0.7;
+}
+
+.stage-newyear-no::after,
+.stage-newyear-yes::after {
+  content: '';
+  background-image:
+    radial-gradient(8px 4px at 6% 10%, var(--gold) 50%, transparent 52%),
+    radial-gradient(4px 8px at 17% 34%, #fff 50%, transparent 52%),
+    radial-gradient(6px 6px at 26% 6%, #f29bb2 50%, transparent 52%),
+    radial-gradient(8px 4px at 38% 28%, var(--gold) 50%, transparent 52%),
+    radial-gradient(4px 8px at 52% 14%, #9ad7f2 50%, transparent 52%),
+    radial-gradient(6px 6px at 61% 38%, var(--gold) 50%, transparent 52%),
+    radial-gradient(8px 4px at 72% 8%, #fff 50%, transparent 52%),
+    radial-gradient(4px 8px at 84% 30%, #f29bb2 50%, transparent 52%),
+    radial-gradient(6px 6px at 93% 16%, var(--gold) 50%, transparent 52%);
+  opacity: 0;
+  animation: confetti 3.2s ease-in 0.2s both;
+}
+
+@keyframes confetti {
+  from {
+    transform: translateY(-40%);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+/* Easter: a row of painted eggs (a zigzag band and a highlight each) along
+   the top, still. `space` repeats only whole tiles, so no egg is ever cut by
+   the screen edge. */
+.stage-easter-no::before,
+.stage-easter-yes::before {
+  content: '';
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='184' height='46'%3E%3Cg transform='translate(8 4) rotate(-14 15 19)'%3E%3Cpath d='M15 1C7 1 1 14 1 23.5a14 14 0 0 0 28 0C29 14 23 1 15 1z' fill='%23f06292'/%3E%3Cpath d='M2 20l4.3-3.5 4.4 3.5 4.3-3.5 4.3 3.5 4.4-3.5 4.3 3.5v5l-4.3-3.5-4.4 3.5-4.3-3.5-4.3 3.5-4.4-3.5L2 25z' fill='%23fff' opacity='.85'/%3E%3Cellipse cx='9' cy='11' rx='2.5' ry='5' fill='%23fff' opacity='.4'/%3E%3C/g%3E%3Cg transform='translate(54 4) rotate(10 15 19)'%3E%3Cpath d='M15 1C7 1 1 14 1 23.5a14 14 0 0 0 28 0C29 14 23 1 15 1z' fill='%23ffca28'/%3E%3Cpath d='M2 20l4.3-3.5 4.4 3.5 4.3-3.5 4.3 3.5 4.4-3.5 4.3 3.5v5l-4.3-3.5-4.4 3.5-4.3-3.5-4.3 3.5-4.4-3.5L2 25z' fill='%23fff' opacity='.85'/%3E%3Cellipse cx='9' cy='11' rx='2.5' ry='5' fill='%23fff' opacity='.4'/%3E%3C/g%3E%3Cg transform='translate(100 4) rotate(-6 15 19)'%3E%3Cpath d='M15 1C7 1 1 14 1 23.5a14 14 0 0 0 28 0C29 14 23 1 15 1z' fill='%234fc3f7'/%3E%3Cpath d='M2 20l4.3-3.5 4.4 3.5 4.3-3.5 4.3 3.5 4.4-3.5 4.3 3.5v5l-4.3-3.5-4.4 3.5-4.3-3.5-4.3 3.5-4.4-3.5L2 25z' fill='%23fff' opacity='.85'/%3E%3Cellipse cx='9' cy='11' rx='2.5' ry='5' fill='%23fff' opacity='.4'/%3E%3C/g%3E%3Cg transform='translate(146 4) rotate(14 15 19)'%3E%3Cpath d='M15 1C7 1 1 14 1 23.5a14 14 0 0 0 28 0C29 14 23 1 15 1z' fill='%2381c784'/%3E%3Cpath d='M2 20l4.3-3.5 4.4 3.5 4.3-3.5 4.3 3.5 4.4-3.5 4.3 3.5v5l-4.3-3.5-4.4 3.5-4.3-3.5-4.3 3.5-4.4-3.5L2 25z' fill='%23fff' opacity='.85'/%3E%3Cellipse cx='9' cy='11' rx='2.5' ry='5' fill='%23fff' opacity='.4'/%3E%3C/g%3E%3C/svg%3E")
+    center 12px / 184px 46px space no-repeat;
+  opacity: 0.9;
+}
+
+/* Birthday: a few single balloons drifting slowly up. As with the snow,
+   two layers scattered unevenly on tiles wider than a desktop screen, each
+   a tile taller than the screen and rising by exactly one tile, so the loop
+   has no seam. The near layer is bigger and faster. */
+.stage-birthday-no::before,
+.stage-birthday-yes::before {
+  content: '';
+  bottom: -700px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1500' height='700'%3E%3Cg transform='translate(710 87) scale(0.93)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%23f06292'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%23f06292'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(262 504) scale(1.01)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%234fc3f7'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%234fc3f7'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(894 388) scale(1.02)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%23ffca28'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%23ffca28'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(1333 108) scale(1.00)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%23f06292'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%23f06292'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(179 163) scale(0.91)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%234fc3f7'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%234fc3f7'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 1500px 700px;
+  opacity: 0.5;
+  animation: balloons-far 56s linear infinite;
+}
+
+.stage-birthday-no::after,
+.stage-birthday-yes::after {
+  content: '';
+  bottom: -940px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1700' height='940'%3E%3Cg transform='translate(725 789) scale(1.29)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%23ffca28'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%23ffca28'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(144 424) scale(1.17)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%23f06292'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%23f06292'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(1477 109) scale(1.23)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%234fc3f7'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%234fc3f7'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3Cg transform='translate(961 398) scale(1.33)'%3E%3Cpath d='M13 34.5c-3 5 3 8 0 13s3 8 0 13' fill='none' stroke='%23fff' stroke-width='1.2' opacity='.6'/%3E%3Cpath d='M13 0C5.8 0 0 6.3 0 14c0 9 7.6 17 13 17s13-8 13-17C26 6.3 20.2 0 13 0z' fill='%23f06292'/%3E%3Cpath d='M10.5 31h5L13 34.5z' fill='%23f06292'/%3E%3Cellipse cx='8' cy='9' rx='3' ry='5' fill='%23fff' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 1700px 940px;
+  opacity: 0.7;
+  animation: balloons-near 39s linear infinite;
+}
+
+@keyframes balloons-far {
+  to {
+    transform: translateY(-700px);
+  }
+}
+
+@keyframes balloons-near {
+  to {
+    transform: translateY(-940px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-christmas-no::before,
+  .stage-christmas-no::after,
+  .stage-christmas-yes::before,
+  .stage-christmas-yes::after,
+  .stage-newyear-no::before,
+  .stage-newyear-no::after,
+  .stage-newyear-yes::before,
+  .stage-newyear-yes::after,
+  .stage-easter-no::before,
+  .stage-easter-no::after,
+  .stage-easter-yes::before,
+  .stage-easter-yes::after,
+  .stage-birthday-no::before,
+  .stage-birthday-no::after,
+  .stage-birthday-yes::before,
+  .stage-birthday-yes::after {
+    animation: none;
+  }
+
+  .stage-newyear-no::after,
+  .stage-newyear-yes::after {
+    display: none;
+  }
+}
+
+/* Chrome install dialog: a short numbered how-to in the page theme's ink,
+   as a centred card on every screen. */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -794,8 +1237,16 @@ body:has(.stage-no) {
   color: var(--text);
   text-align: start;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
-  font: 400 1.6rem/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  font:
+    400 1.6rem/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen-Sans,
+    Ubuntu,
+    Cantarell,
+    'Helvetica Neue',
+    sans-serif;
 }
 
 .modal p,
@@ -869,8 +1320,14 @@ body:has(.stage-no) {
   height: 2.8rem;
   border: 1.5px solid var(--btn-border);
   border-radius: 50%;
-  font: 600 1.3rem/1 SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+  font:
+    600 1.3rem/1 SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
   /* Lines the number up with the first line of the step. */
   transform: translateY(0.6rem);
 }
@@ -891,8 +1348,14 @@ body:has(.stage-no) {
 }
 
 .modal code {
-  font: 500 0.9em SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
-    'Courier New', monospace;
+  font:
+    500 0.9em SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace;
   padding: 0.1em 0.4em;
   border-radius: 4px;
   background: color-mix(in srgb, var(--text) 9%, transparent);
@@ -901,14 +1364,10 @@ body:has(.stage-no) {
 
 @media screen and (max-width: 640px) {
   .modal-overlay {
-    align-items: flex-end;
-    padding: 0;
+    padding: 1.6rem;
   }
   .modal {
-    max-width: none;
-    max-height: 88vh;
-    border-radius: 16px 16px 0 0;
-    padding-bottom: max(2.8rem, env(safe-area-inset-bottom));
+    max-height: calc(100vh - 3.2rem);
   }
 }
 
@@ -947,8 +1406,16 @@ body:has(.stage-no) {
 :lang(am) .share-toast,
 :lang(am) .reason-why,
 :lang(am) .modal {
-  font-family: 'Noto Sans Ethiopic', 'Abyssinica SIL', Ebrima, Nyala, Kefa,
-    -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    'Noto Sans Ethiopic',
+    'Abyssinica SIL',
+    Ebrima,
+    Nyala,
+    Kefa,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   letter-spacing: 0;
 }
 

@@ -8,9 +8,10 @@ import {
   getBaseUrl,
   dayRule,
   STAGE_COLORS,
+  stageFor,
   Holiday
 } from '../helpers/constants'
-import Time, { resolveTimezone, TzSource } from '../helpers/time'
+import Time, { previewDateOf, resolveTimezone, TzSource } from '../helpers/time'
 import Widget from '../component/widget'
 import Footer from '../component/footer'
 import { I18nContext } from './_app'
@@ -35,7 +36,10 @@ interface IPage {
   tzSource: TzSource
   // A ?tz= that isn't a timezone, to say so instead of quietly replacing it.
   unknownTz: string | null
-  now: { timezone: string; customDate: string }
+  // A ?date= that isn't a day, to say so instead of quietly showing today.
+  unknownDate: string | null
+  // customDate: a ?date= preview (YYYY-MM-DD), else null for the live clock.
+  now: { timezone: string; customDate: string | null }
   initialReasonKey: string
   origin: string
   holiday: PageHoliday | null
@@ -47,6 +51,7 @@ const Page: React.FC<IPage> = ({
   tz,
   tzSource,
   unknownTz,
+  unknownDate,
   now: initialNow,
   initialReasonKey,
   origin,
@@ -58,7 +63,7 @@ const Page: React.FC<IPage> = ({
   const [pickedTz, setPickedTz] = useState<string | null>(null)
   const [answeredTz, setAnsweredTz] = useState<string>(tz)
   const [now, setNow] = useState<any>(
-    new Time(initialNow.timezone, initialNow.customDate)
+    new Time(initialNow.timezone, initialNow.customDate ?? undefined)
   )
   // The reason is stored as a locale key, not text: the server's pick stays
   // on screen after load, and a language switch translates the same reason.
@@ -73,7 +78,7 @@ const Page: React.FC<IPage> = ({
   if (answeredTz !== tz) {
     setAnsweredTz(tz)
     setPickedTz(null)
-    setNow(new Time(tz))
+    setNow(new Time(tz, initialNow.customDate ?? undefined))
     setReasonKey(initialReasonKey)
   }
 
@@ -137,8 +142,11 @@ const Page: React.FC<IPage> = ({
   }, [now, dayOff])
 
   const deploy = makeIDeploy(now, undefined, holiday)
+  const stage = stageFor(now, holiday)
 
   const ogParams = new URLSearchParams({ lng: locale, tz })
+  // A preview's card shows the previewed day too.
+  if (initialNow.customDate) ogParams.set('date', initialNow.customDate)
   if (shared) {
     ogParams.set('at', String(shared.at))
     ogParams.set('r', shared.r)
@@ -180,22 +188,23 @@ const Page: React.FC<IPage> = ({
         <meta property="og:image" content={ogImage} />
         <meta name="twitter:image" content={ogImage} />
         {/* Browser chrome takes the stage colour: green on a yes day, red on
-            a no day, deeper in a dark system theme. Distinct keys: next/head
+            a no day (or the season's on the festive days), deeper in a dark
+            system theme. Distinct keys: next/head
             otherwise keeps only one meta per name. */}
         <meta
           key="theme-color-light"
           name="theme-color"
           media="(prefers-color-scheme: light)"
-          content={STAGE_COLORS[deploy ? 'yes' : 'no'].light}
+          content={STAGE_COLORS[stage].light}
         />
         <meta
           key="theme-color-dark"
           name="theme-color"
           media="(prefers-color-scheme: dark)"
-          content={STAGE_COLORS[deploy ? 'yes' : 'no'].dark}
+          content={STAGE_COLORS[stage].dark}
         />
       </Head>
-      <div className={`wrapper ${deploy ? 'stage-yes' : 'stage-no'}`}>
+      <div className={`wrapper stage-${stage}`}>
         <Widget
           key={now.timezone}
           reason={t(reasonKey)}
@@ -206,6 +215,8 @@ const Page: React.FC<IPage> = ({
           holiday={holiday}
           timezone={tz}
           unknownZone={unknownZone}
+          previewDate={initialNow.customDate}
+          unknownDate={unknownDate}
           onUseTimezone={changeTimezone}
           onNewReason={pickNewReason}
         />
@@ -235,7 +246,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     one(context.req.headers['x-vercel-ip-timezone'])
   )
 
-  const time = Time.validOrNull(timezone)
+  // ?date=YYYY-MM-DD previews a day, as /api and /api/og already allow: the
+  // page answers for that day at midnight in the zone.
+  const askedDate = one(context.query.date)
+  const previewDate = previewDateOf(askedDate)
+  const live = Time.validOrNull(timezone)
+  const time = live && previewDate ? new Time(timezone, previewDate) : live
 
   // Naijá is always in the bundle. Any other active language travels with
   // the page; the rest load on demand if the visitor switches (see _app).
@@ -272,7 +288,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       tz: timezone,
       tzSource,
       unknownTz,
-      now: time ? time.toObject() : null,
+      unknownDate: askedDate && !previewDate ? askedDate.slice(0, 40) : null,
+      now: time ? { timezone: time.timezone, customDate: previewDate } : null,
       holiday,
       shared,
       initialReasonKey,

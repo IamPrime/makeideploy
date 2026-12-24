@@ -89,7 +89,7 @@ const Footer = (props: IFooter) => {
               and CSS shows the one for body.dark, which the pre-paint script
               in _document sets, so it's right from the first paint instead
               of saying "Light" until React loads. Its name is the label plus
-              the visible word ("How e go look: Dark"); the title says what a
+              the visible word ("How e dey look: Dark"); the title says what a
               press does. */}
           <button
             type="button"
@@ -175,6 +175,16 @@ const Footer = (props: IFooter) => {
               rel="noopener noreferrer"
             >
               Edge
+            </a>
+          </li>
+          <li>
+            <span className="footer-label">{t('support_label')}</span>{' '}
+            <a
+              href="https://ko-fi.com/iamprimus"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ko-fi
             </a>
           </li>
         </ul>

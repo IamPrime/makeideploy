@@ -100,24 +100,32 @@ describe('countryForZone', () => {
     }
   })
 
-  it("doesn't count Trinidad's clock as the Virgin Islands", () => {
-    expect(countryForZone('America/Port_of_Spain')).toBeNull()
+  it("counts Trinidad's clock as Trinidad, not the Virgin Islands", () => {
+    expect(countryForZone('America/Port_of_Spain')).toBe('TT')
   })
 
-  it('keeps US neighbours out', () => {
-    for (const zone of [
-      'America/Toronto',
-      'America/Mexico_City',
-      'America/Havana',
-      'America/Nassau'
-    ]) {
-      expect(countryForZone(zone)).toBeNull()
-    }
+  it('gives US neighbours their own country', () => {
+    expect(countryForZone('America/Toronto')).toBe('CA')
+    expect(countryForZone('America/Mexico_City')).toBe('MX')
+    expect(countryForZone('America/Havana')).toBe('CU')
+    expect(countryForZone('America/Nassau')).toBe('BS')
   })
 
-  it('has no country for UTC or uncovered zones', () => {
+  it("gives a shared clock to the city's own country", () => {
+    // tzdata files Lagos under ten countries and Abidjan under twelve.
+    expect(countryForZone('Africa/Lagos')).toBe('NG')
+    expect(countryForZone('Africa/Abidjan')).toBe('CI')
+    expect(countryForZone('Africa/Porto-Novo')).toBe('BJ')
+    expect(countryForZone('Africa/Accra')).toBe('GH')
+    // Old aliases follow their clock: Calcutta is Kolkata.
+    expect(countryForZone('Asia/Calcutta')).toBe('IN')
+    expect(countryForZone('Japan')).toBe('JP')
+  })
+
+  it('has no country for UTC or generic zones', () => {
     expect(countryForZone('UTC')).toBeNull()
-    expect(countryForZone('Asia/Tokyo')).toBeNull()
+    expect(countryForZone('CET')).toBeNull()
+    expect(countryForZone('Etc/GMT+1')).toBeNull()
   })
 })
 
@@ -177,6 +185,14 @@ describe('holidayFor', () => {
     expect(holidayFor(on('Africa/Lagos', '2026-05-27'), 'pcm')?.name).toBe(
       'Id el Kabir'
     )
+  })
+
+  it('gives Boxing Day its own rule everywhere, holiday or not', () => {
+    // Saturday 26 Dec 2026: a day off in London, a plain Saturday in New York.
+    for (const tz of ['Europe/London', 'America/New_York', 'UTC']) {
+      const time = on(tz, '2026-12-26')
+      expect(dayRule(time, holidayFor(time, 'pcm'))).toBe('boxingday')
+    }
   })
 
   it('drops the "(substitute day)" suffix', () => {
